@@ -1,4 +1,4 @@
-﻿extends Node
+extends Node
 
 
 
@@ -12,34 +12,34 @@
 signal palette_changed
 
 
-var dunkel: = false
+var dunkel := false
 
 
 
 
-var dunkel_wahl: = false
+var dunkel_wahl := false
 
-var BG: = Color("d7d1f0")
-var BG_DARK: = Color("c9c2e8")
-var INK: = Color("221f2b")
-var INK_SOFT: = Color("6f6a80")
-var OUTLINE: = Color("241f1d")
+var BG := Color("d7d1f0")
+var BG_DARK := Color("c9c2e8")
+var INK := Color("221f2b")
+var INK_SOFT := Color("6f6a80")
+var OUTLINE := Color("241f1d")
 
-var CARD_WHITE: = Color("ffffff")
-var CARD_TINT: = Color("efecfa")
-var ROW_TINT: = Color("f2effc")
-
-
+var CARD_WHITE := Color("ffffff")
+var CARD_TINT := Color("efecfa")
+var ROW_TINT := Color("f2effc")
 
 
 
 
 
-var YELLOW: = Color("ffb62e")
-var SALMON: = Color("f96d62")
-var BLUE: = Color("3aa0f2")
-var GREEN: = Color("6abf23")
-var PINK: = Color("f767ab")
+
+
+var YELLOW := Color("ffb62e")
+var SALMON := Color("f96d62")
+var BLUE := Color("3aa0f2")
+var GREEN := Color("6abf23")
+var PINK := Color("f767ab")
 
 
 
@@ -68,43 +68,43 @@ func spur_farbe(i: int) -> Color:
 
 
 
-const ON_ACCENT: = Color("221f2b")
+const ON_ACCENT := Color("221f2b")
 
 
-const WHITE: = Color("ffffff")
+const WHITE := Color("ffffff")
 
 
-var TRACK: = Color("e4e0ee")
-var DISABLED_BG: = Color("f6f4fb")
-var DISABLED_EDGE: = Color("a8a2b5")
-var PAPER: = Color("fdfdfb")
-var DOODLE_INK: = Color(0, 0, 0, 0.055)
-var BUBBLE: = Color(1, 1, 1, 0.16)
-var MUTED: = Color("c9c2d8")
-var SELF_TINT: = Color("e2e0e8")
-var HOVER_VEIL: = Color(0, 0, 0, 0.05)
-var GLOSS: = Color(1, 1, 1, 0.8)
-var RED_TEXT: = Color("c7362c")
-var TWITCH: = Color("7d3fd6")
-var STEP_PILL: = Color("6f5fa8")
-
-
-
-const VIDEO_BG: = Color("14102a")
-const PANEL_DARK: = Color("2a2438")
-
-
-var ACCENT: = GREEN
-var ACCENT_DARK: = Color("4e8f17")
-var DANGER: = SALMON
-var EDGE: = OUTLINE
-var CARD_SOFT: = CARD_TINT
+var TRACK := Color("e4e0ee")
+var DISABLED_BG := Color("f6f4fb")
+var DISABLED_EDGE := Color("a8a2b5")
+var PAPER := Color("fdfdfb")
+var DOODLE_INK := Color(0, 0, 0, 0.055)
+var BUBBLE := Color(1, 1, 1, 0.16)
+var MUTED := Color("c9c2d8")
+var SELF_TINT := Color("e2e0e8")
+var HOVER_VEIL := Color(0, 0, 0, 0.05)
+var GLOSS := Color(1, 1, 1, 0.8)
+var RED_TEXT := Color("c7362c")
+var TWITCH := Color("7d3fd6")
+var STEP_PILL := Color("6f5fa8")
 
 
 
+const VIDEO_BG := Color("14102a")
+const PANEL_DARK := Color("2a2438")
 
 
-func palette_setzen(dark: bool) -> void :
+var ACCENT := GREEN
+var ACCENT_DARK := Color("4e8f17")
+var DANGER := SALMON
+var EDGE := OUTLINE
+var CARD_SOFT := CARD_TINT
+
+
+
+
+
+func palette_setzen(dark: bool) -> void:
 	dunkel_wahl = dark
 	if saison_nur_dunkel():
 		dark = true
@@ -190,25 +190,25 @@ func palette_setzen(dark: bool) -> void :
 
 
 
-const Saison: = preload("res://ui/saison/Saison.gd")
+const Saison := preload("res://ui/saison/Saison.gd")
 
 
 
 
-var saison: = Saison.NORMAL
+var saison := Saison.NORMAL
 
-var saison_grund: = ""
+var saison_grund := ""
 
 var saison_daten: Script = null
 
-func _saison_bestimmen() -> void :
-	var d: = Time.get_date_dict_from_system()
+func _saison_bestimmen() -> void:
+	var d := Time.get_date_dict_from_system()
 	var wahl: Array = Saison.bestimmen(OS.get_cmdline_user_args(), Saison.SAISON_ERZWINGEN, 
 		int(d.month), int(d.day))
 	saison = wahl[0]
 	saison_grund = wahl[1]
 	saison_daten = Saison.daten(saison)
-	var warum: = "Datum %02d.%02d." % [int(d.day), int(d.month)]
+	var warum := "Datum %02d.%02d." % [int(d.day), int(d.month)]
 	if saison_grund == "kommandozeile":
 		warum = "--saison=" + saison
 	elif saison_grund == "konstante":
@@ -221,7 +221,7 @@ func _saison_bestimmen() -> void :
 
 
 
-func saison_setzen(neu: String) -> void :
+func saison_setzen(neu: String) -> void:
 	saison = neu if neu in Saison.ALLE else Saison.NORMAL
 	saison_grund = "wechsel"
 	saison_daten = Saison.daten(saison)
@@ -285,8 +285,8 @@ func saison_schrift(c: Color) -> Color:
 	var tabelle: Dictionary = saison_daten.get_script_constant_map().get("SCHRIFT_HELL", {})
 	return tabelle.get(c.to_html(false), c)
 
-const ButtonGloss: = preload("res://ui/ButtonGloss.gd")
-const ButtonBevel: = preload("res://ui/ButtonBevel.gd")
+const ButtonGloss := preload("res://ui/ButtonGloss.gd")
+const ButtonBevel := preload("res://ui/ButtonBevel.gd")
 
 var font_black: FontFile
 var font_bold: FontFile
@@ -320,8 +320,8 @@ var font_regular: FontFile
 
 
 
-const ERSATZ_BLACK_PFAD: = "res://ui/fonts/Rubik-Variable.ttf"
-const ERSATZ_TEXT_PFAD: = "res://ui/fonts/Nunito-Variable.ttf"
+const ERSATZ_BLACK_PFAD := "res://ui/fonts/Rubik-Variable.ttf"
+const ERSATZ_TEXT_PFAD := "res://ui/fonts/Nunito-Variable.ttf"
 
 
 
@@ -330,15 +330,15 @@ const ERSATZ_TEXT_PFAD: = "res://ui/fonts/Nunito-Variable.ttf"
 
 
 
-const ERSATZ_BLACK_GEWICHT: = 875
-const ERSATZ_BOLD_GEWICHT: = 840
-const ERSATZ_REGULAR_GEWICHT: = 650
+const ERSATZ_BLACK_GEWICHT := 875
+const ERSATZ_BOLD_GEWICHT := 840
+const ERSATZ_REGULAR_GEWICHT := 650
 
 var ersatz_black: FontVariation
 var ersatz_bold: FontVariation
 var ersatz_regular: FontVariation
 
-func _ready() -> void :
+func _ready() -> void:
 
 	_saison_bestimmen()
 
@@ -349,7 +349,7 @@ func _ready() -> void :
 	font_bold = load("res://ui/fonts/Baloo2-Bold.ttf")
 	font_regular = load("res://ui/fonts/Baloo2-Medium.ttf")
 	_ersatzschriften_setzen()
-	var s: = get_node_or_null("/root/Settings")
+	var s := get_node_or_null("/root/Settings")
 	if s:
 		palette_setzen(bool(s.data.get("dark_mode", false)))
 		_vibe_waehlen = String(s.data.get("ui_vibe", "auto"))
@@ -362,7 +362,7 @@ func _ready() -> void :
 
 
 
-func _ersatzschriften_setzen() -> void :
+func _ersatzschriften_setzen() -> void:
 	ersatz_black = _ersatzschrift(ERSATZ_BLACK_PFAD, ERSATZ_BLACK_GEWICHT)
 	ersatz_bold = _ersatzschrift(ERSATZ_TEXT_PFAD, ERSATZ_BOLD_GEWICHT)
 	ersatz_regular = _ersatzschrift(ERSATZ_TEXT_PFAD, ERSATZ_REGULAR_GEWICHT)
@@ -375,18 +375,18 @@ func _ersatzschriften_setzen() -> void :
 
 
 func _ersatzschrift(pfad: String, gewicht: int) -> FontVariation:
-	var v: = FontVariation.new()
+	var v := FontVariation.new()
 	v.base_font = load(pfad)
-	var ts: = TextServerManager.get_primary_interface()
+	var ts := TextServerManager.get_primary_interface()
 	v.variation_opentype = {ts.name_to_tag("wght"): gewicht}
 	return v
 
 
 
 
-func _tooltip_theme_setzen() -> void :
-	var t: = Theme.new()
-	var tp: = flat_style(CARD_WHITE, 8)
+func _tooltip_theme_setzen() -> void:
+	var t := Theme.new()
+	var tp := flat_style(CARD_WHITE, 8)
 	tp.set_border_width_all(2)
 	tp.border_color = OUTLINE
 	tp.content_margin_left = 10
@@ -403,12 +403,12 @@ func _tooltip_theme_setzen() -> void :
 
 
 
-func text_auf(bg: Color, weich: = false) -> Color:
+func text_auf(bg: Color, weich := false) -> Color:
 	if bg.get_luminance() > 0.42:
 		return Color(ON_ACCENT.r, ON_ACCENT.g, ON_ACCENT.b, 0.62) if weich else ON_ACCENT
 	return INK_SOFT if weich else INK
 
-var _icon_cache: = {}
+var _icon_cache := {}
 
 
 
@@ -422,13 +422,13 @@ func icon(pfad: String) -> Texture2D:
 		return tex
 	if _icon_cache.has(pfad):
 		return _icon_cache[pfad]
-	var img: = tex.get_image()
+	var img := tex.get_image()
 	img.convert(Image.FORMAT_RGBA8)
-	var hellste: = 0.0
+	var hellste := 0.0
 	var schritt: int = maxi(img.get_width() / 48, 1)
 	for y in range(0, img.get_height(), schritt):
 		for x in range(0, img.get_width(), schritt):
-			var c: = img.get_pixel(x, y)
+			var c := img.get_pixel(x, y)
 			if c.a > 0.35:
 				hellste = maxf(hellste, c.get_luminance())
 	var out: Texture2D = tex
@@ -437,7 +437,7 @@ func icon(pfad: String) -> Texture2D:
 		img = img.duplicate() as Image
 		for y in img.get_height():
 			for x in img.get_width():
-				var a: = img.get_pixel(x, y).a
+				var a := img.get_pixel(x, y).a
 				if a > 0.0:
 					img.set_pixel(x, y, Color(INK.r, INK.g, INK.b, a))
 		out = ImageTexture.create_from_image(img)
@@ -451,11 +451,11 @@ func icon(pfad: String) -> Texture2D:
 
 
 
-var _symbol_texturen: = {}
+var _symbol_texturen := {}
 
 
-var symbol_gebaut: = 0
-var symbol_treffer: = 0
+var symbol_gebaut := 0
+var symbol_treffer := 0
 
 func _symbol_schluessel(datei: String, schatten: bool, pad_left: int, faerbe: Color) -> String:
 	return "%s|%d|%d|%s" % [datei, 1 if schatten else 0, pad_left, faerbe.to_html(true)]
@@ -483,16 +483,16 @@ func _symbol_schluessel(datei: String, schatten: bool, pad_left: int, faerbe: Co
 
 
 
-func menue_symbol(datei: String, schatten: = true, pad_left: = 0, faerbe: = Color(0, 0, 0, 0)) -> Texture2D:
+func menue_symbol(datei: String, schatten := true, pad_left := 0, faerbe := Color(0, 0, 0, 0)) -> Texture2D:
 	if not schatten and pad_left == 0 and faerbe.a <= 0.0:
 		_vorladung_pruefen("res://ui/icons/" + datei)
 		return vorgeladen("res://ui/icons/" + datei)
-	var schluessel: = _symbol_schluessel(datei, schatten, pad_left, faerbe)
+	var schluessel := _symbol_schluessel(datei, schatten, pad_left, faerbe)
 	if _symbol_texturen.has(schluessel):
 		symbol_treffer += 1
 		return _symbol_texturen[schluessel]
 	symbol_gebaut += 1
-	var bild: = _symbol_bauen(datei, schatten, pad_left, faerbe)
+	var bild := _symbol_bauen(datei, schatten, pad_left, faerbe)
 	if bild == null:
 
 
@@ -500,7 +500,7 @@ func menue_symbol(datei: String, schatten: = true, pad_left: = 0, faerbe: = Colo
 
 		push_error("Menue-Symbol %s liess sich nicht aufbereiten, zeige es ohne Schatten" % datei)
 		return vorgeladen("res://ui/icons/" + datei)
-	var tex: = ImageTexture.create_from_image(bild)
+	var tex := ImageTexture.create_from_image(bild)
 	_symbol_texturen[schluessel] = tex
 	return tex
 
@@ -551,21 +551,21 @@ func _symbol_bauen(datei: String, schatten: bool, pad_left: int, faerbe: Color) 
 	if faerbe.a > 0.0:
 		for y in img.get_height():
 			for x in img.get_width():
-				var a0: = img.get_pixel(x, y).a
+				var a0 := img.get_pixel(x, y).a
 				if a0 > 0.0:
 					img.set_pixel(x, y, Color(faerbe.r, faerbe.g, faerbe.b, a0))
 	if not schatten and pad_left == 0:
 		return img
-	var w: = img.get_width()
-	var h: = img.get_height()
-	var pad: = 10
-	var off: = 10 if schatten else 0
-	var canvas: = Image.create(w + pad + pad_left, h + pad + off, false, Image.FORMAT_RGBA8)
+	var w := img.get_width()
+	var h := img.get_height()
+	var pad := 10
+	var off := 10 if schatten else 0
+	var canvas := Image.create(w + pad + pad_left, h + pad + off, false, Image.FORMAT_RGBA8)
 	if schatten:
-		var shadow: = Image.create(w, h, false, Image.FORMAT_RGBA8)
+		var shadow := Image.create(w, h, false, Image.FORMAT_RGBA8)
 		for y in h:
 			for x in w:
-				var a: = img.get_pixel(x, y).a
+				var a := img.get_pixel(x, y).a
 				if a > 0.0:
 					shadow.set_pixel(x, y, Color(0.13, 0.12, 0.17, a * 0.4))
 		canvas.blend_rect(shadow, Rect2i(0, 0, w, h), Vector2i(pad_left + pad / 2, pad / 2 + off))
@@ -618,7 +618,7 @@ func _symbol_bauen(datei: String, schatten: bool, pad_left: int, faerbe: Color) 
 
 
 
-const VORLADEN: = [
+const VORLADEN := [
 	"res://ui/char_woman.png", "res://ui/char_man.png", "res://ui/logo.png", 
 	"res://ui/icons/menu_play.png", "res://ui/icons/menu_question.png", 
 	"res://ui/icons/menu_mic.png", "res://ui/icons/menu_gear.png", 
@@ -644,9 +644,9 @@ var symbole_ohne_vorladung: Array = []
 var _vorladen_offen: Array = []
 
 
-var vorladen_angefragt: = 0
+var vorladen_angefragt := 0
 
-func _grafiken_vorladen() -> void :
+func _grafiken_vorladen() -> void:
 
 
 
@@ -667,7 +667,7 @@ func _grafiken_vorladen() -> void :
 
 
 
-		var pfad: = saison_bild(normal)
+		var pfad := saison_bild(normal)
 
 
 
@@ -685,7 +685,7 @@ func _grafiken_vorladen() -> void :
 
 
 
-func _vorladen_abschliessen() -> void :
+func _vorladen_abschliessen() -> void:
 	var noch: Array = []
 	for pfad in _vorladen_offen:
 		if ResourceLoader.load_threaded_get_status(pfad) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -698,8 +698,8 @@ func _vorladen_abschliessen() -> void :
 
 
 
-var vorladen_gewartet: = 0
-var letzte_wartemarke: = ""
+var vorladen_gewartet := 0
+var letzte_wartemarke := ""
 
 
 
@@ -721,13 +721,13 @@ func vorgeladen(pfad: String) -> Resource:
 	vorladen_gewartet += 1
 	Melder.aufruf_an("warte auf Vorladen von " + pfad.get_file())
 	letzte_wartemarke = Melder.aufruf_beschreiben()
-	var res: = load(pfad)
+	var res := load(pfad)
 	Melder.aufruf_aus()
 	return res
 
 
 
-func _vorladung_pruefen(pfad: String) -> void :
+func _vorladung_pruefen(pfad: String) -> void:
 	if not VORLADEN.has(pfad) and not symbole_ohne_vorladung.has(pfad):
 		symbole_ohne_vorladung.append(pfad)
 
@@ -744,7 +744,7 @@ func steam_icon() -> Texture2D:
 static func karten_je_reihe(n: int, max_je_reihe: int) -> int:
 	if n <= 0 or max_je_reihe <= 0:
 		return 1
-	var reihen: = ceili(float(n) / float(max_je_reihe))
+	var reihen := ceili(float(n) / float(max_je_reihe))
 	return ceili(float(n) / float(reihen))
 
 
@@ -762,8 +762,8 @@ func player_color(id: int) -> Color:
 
 
 
-func card_style(bg: Color = CARD_WHITE, radius: int = 18, shadow: = true) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+func card_style(bg: Color = CARD_WHITE, radius: int = 18, shadow := true) -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.set_corner_radius_all(radius)
 	sb.set_border_width_all(3)
@@ -780,7 +780,7 @@ func card_style(bg: Color = CARD_WHITE, radius: int = 18, shadow: = true) -> Sty
 
 
 func row_style(bg: Color = ROW_TINT, radius: int = 12) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.set_corner_radius_all(radius)
 	sb.set_border_width_all(2)
@@ -792,7 +792,7 @@ func row_style(bg: Color = ROW_TINT, radius: int = 12) -> StyleBoxFlat:
 	return sb
 
 func flat_style(bg: Color, radius: int = 10) -> StyleBoxFlat:
-	var sb: = StyleBoxFlat.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = bg
 	sb.set_corner_radius_all(radius)
 	sb.content_margin_left = 12
@@ -807,23 +807,23 @@ func flat_style(bg: Color, radius: int = 10) -> StyleBoxFlat:
 
 
 
-func make_button(text: String, kind: String = "white", font_size: int = 24, fancy: = false) -> Button:
-	var b: = Button.new()
+func make_button(text: String, kind: String = "white", font_size: int = 24, fancy := false) -> Button:
+	var b := Button.new()
 	b.text = text
 	pillify(b, kind, font_size, fancy)
 	return b
 
 
 
-func pillify(b: Button, kind: String = "white", font_size: int = 24, fancy: = false) -> void :
+func pillify(b: Button, kind: String = "white", font_size: int = 24, fancy := false) -> void:
 
 	b.focus_mode = Control.FOCUS_NONE
 
 	b.button_down.connect( func():
-		var vp: = b.get_viewport()
+		var vp := b.get_viewport()
 		if vp:
 			vp.gui_release_focus())
-	var bg: = CARD_WHITE
+	var bg := CARD_WHITE
 	match kind:
 		"primary", "danger":
 			bg = SALMON
@@ -839,9 +839,9 @@ func pillify(b: Button, kind: String = "white", font_size: int = 24, fancy: = fa
 			bg = CARD_TINT
 
 
-	var fg: = INK if kind in ["white", "ghost"] else ON_ACCENT
+	var fg := INK if kind in ["white", "ghost"] else ON_ACCENT
 
-	var normal: = StyleBoxFlat.new()
+	var normal := StyleBoxFlat.new()
 	normal.bg_color = bg
 	normal.set_corner_radius_all(28)
 	normal.corner_detail = 20
@@ -860,15 +860,15 @@ func pillify(b: Button, kind: String = "white", font_size: int = 24, fancy: = fa
 	normal.shadow_color = Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.28 if fancy else 0.92)
 	normal.shadow_size = 1
 	normal.shadow_offset = Vector2(0, 5)
-	var hover: = normal.duplicate()
+	var hover := normal.duplicate()
 	hover.bg_color = bg.lightened(0.06)
 	hover.shadow_offset = Vector2(0, 6)
-	var pressed: = normal.duplicate()
+	var pressed := normal.duplicate()
 	pressed.bg_color = bg.darkened(0.05)
 	pressed.shadow_offset = Vector2(0, 2)
 	pressed.content_margin_top = 12
 	pressed.content_margin_bottom = 6
-	var disabled: = normal.duplicate()
+	var disabled := normal.duplicate()
 
 
 	disabled.bg_color = bg.lerp(DISABLED_BG, 0.6)
@@ -904,8 +904,8 @@ func pillify(b: Button, kind: String = "white", font_size: int = 24, fancy: = fa
 		gloss.set_anchors_preset(Control.PRESET_FULL_RECT)
 		b.add_child(gloss)
 
-func make_label(text: String, size: int = 22, color: Color = INK, black: = false) -> Label:
-	var l: = Label.new()
+func make_label(text: String, size: int = 22, color: Color = INK, black := false) -> Label:
+	var l := Label.new()
 	l.text = text
 	l.add_theme_font_override("font", font_black if black else font_bold)
 	l.add_theme_font_size_override("font_size", size)
@@ -921,7 +921,7 @@ func make_label(text: String, size: int = 22, color: Color = INK, black: = false
 
 
 func make_name_label(text: String, size: int = 22, color: Color = INK) -> Label:
-	var l: = make_label(text, size, color, true)
+	var l := make_label(text, size, color, true)
 	l.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	l.clip_text = true
 	l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -931,7 +931,7 @@ func make_name_label(text: String, size: int = 22, color: Color = INK) -> Label:
 
 
 func make_title(text: String, size: int = 48, color: Color = INK) -> Label:
-	var l: = make_label(text, size, color, true)
+	var l := make_label(text, size, color, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	return l
 
@@ -941,31 +941,31 @@ func make_title(text: String, size: int = 48, color: Color = INK) -> Label:
 
 
 
-func glaetten(c: CanvasItem) -> void :
+func glaetten(c: CanvasItem) -> void:
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 
 
 
 
-const HOVER_POP: = 1.05
+const HOVER_POP := 1.05
 
-func hover_pop(c: Control, staerke: = HOVER_POP) -> void :
+func hover_pop(c: Control, staerke := HOVER_POP) -> void:
 	c.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var pop: = func(an: bool):
+	var pop := func(an: bool):
 
 		var alt_tw: Tween = c.get_meta("hover_tween") if c.has_meta("hover_tween") else null
 		if alt_tw and alt_tw.is_valid():
 			alt_tw.kill()
 		c.pivot_offset = c.size / 2.0
-		var tw: = c.create_tween()
+		var tw := c.create_tween()
 		c.set_meta("hover_tween", tw)
 		tw.tween_property(c, "scale", Vector2.ONE * (staerke if an else 1.0), 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	c.mouse_entered.connect( func(): pop.call(true))
 	c.mouse_exited.connect( func(): pop.call(false))
 
 func make_panel(style: StyleBoxFlat) -> PanelContainer:
-	var p: = PanelContainer.new()
+	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", style)
 	return p
 
@@ -978,8 +978,8 @@ func make_panel(style: StyleBoxFlat) -> PanelContainer:
 
 
 
-func scroll_an_inhalt(scroll: ScrollContainer, box: Control, max_h: float) -> void :
-	var anpassen: = func() -> void :
+func scroll_an_inhalt(scroll: ScrollContainer, box: Control, max_h: float) -> void:
+	var anpassen := func() -> void:
 		if not is_instance_valid(scroll) or not is_instance_valid(box):
 			return
 		scroll.custom_minimum_size.y = minf(box.get_combined_minimum_size().y, max_h)
@@ -988,14 +988,14 @@ func scroll_an_inhalt(scroll: ScrollContainer, box: Control, max_h: float) -> vo
 
 
 func make_headed_panel(title: String, radius: int = 18) -> Dictionary:
-	var outer: = PanelContainer.new()
+	var outer := PanelContainer.new()
 	outer.add_theme_stylebox_override("panel", card_style(CARD_WHITE, radius))
-	var v: = VBoxContainer.new()
+	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	outer.add_child(v)
-	var head: = make_label(title, 22, INK, true)
+	var head := make_label(title, 22, INK, true)
 	v.add_child(head)
-	var body: = VBoxContainer.new()
+	var body := VBoxContainer.new()
 	body.add_theme_constant_override("separation", 10)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
@@ -1004,9 +1004,9 @@ func make_headed_panel(title: String, radius: int = 18) -> Dictionary:
 	return {"panel": outer, "body": body, "head": head}
 
 func make_line_edit(placeholder: String, font_size: int = 24) -> LineEdit:
-	var e: = LineEdit.new()
+	var e := LineEdit.new()
 	e.placeholder_text = placeholder
-	var sb: = flat_style(CARD_WHITE, 14)
+	var sb := flat_style(CARD_WHITE, 14)
 	sb.set_border_width_all(3)
 	sb.border_color = Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.8)
 	sb.content_margin_left = 16
@@ -1023,23 +1023,23 @@ func make_line_edit(placeholder: String, font_size: int = 24) -> LineEdit:
 	e.add_theme_color_override("caret_color", INK)
 	return e
 
-var _check_cache: = {}
+var _check_cache := {}
 
 
 
 
 func check_icon(color: Color = INK, px: int = 22) -> Texture2D:
-	var key: = "%s_%d" % [color.to_html(false), px]
+	var key := "%s_%d" % [color.to_html(false), px]
 	if _check_cache.has(key):
 		return _check_cache[key]
-	var svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
 	"<path d='M4 13 L9.5 18.5 L20 6' fill='none' stroke='#%s' stroke-width='4.2' " % color.to_html(false) + \
 	"stroke-linecap='round' stroke-linejoin='round'/></svg>"
-	var tex: = svg_icon(svg, px / 24.0 * 3.0)
+	var tex := svg_icon(svg, px / 24.0 * 3.0)
 	_check_cache[key] = tex
 	return tex
 
-var _kopfhoerer_cache: = {}
+var _kopfhoerer_cache := {}
 
 
 
@@ -1047,25 +1047,25 @@ var _kopfhoerer_cache: = {}
 
 
 func kopfhoerer_icon(color: Color = INK, px: int = 20) -> Texture2D:
-	var key: = "%s_%d" % [color.to_html(false), px]
+	var key := "%s_%d" % [color.to_html(false), px]
 	if _kopfhoerer_cache.has(key):
 		return _kopfhoerer_cache[key]
-	var f: = color.to_html(false)
+	var f := color.to_html(false)
 
-	var svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
 	"<path d='M4.5 15 V12 A7.5 7.5 0 0 1 19.5 12 V15' fill='none' stroke='#%s' stroke-width='2.6' stroke-linecap='round'/>" % f + \
 	"<rect x='2.5' y='13' width='6' height='8.5' rx='2.4' fill='#%s'/>" % f + \
 	"<rect x='15.5' y='13' width='6' height='8.5' rx='2.4' fill='#%s'/></svg>" % f
-	var tex: = svg_icon(svg, px / 24.0 * 3.0)
+	var tex := svg_icon(svg, px / 24.0 * 3.0)
 	_kopfhoerer_cache[key] = tex
 	return tex
 
 
 func make_check_label(text: String, size: int = 16, color: Color = INK, px: int = 18) -> HBoxContainer:
-	var h: = HBoxContainer.new()
+	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 5)
 	h.alignment = BoxContainer.ALIGNMENT_CENTER
-	var ic: = TextureRect.new()
+	var ic := TextureRect.new()
 	ic.texture = check_icon(color, px)
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1083,7 +1083,7 @@ func make_check_label(text: String, size: int = 16, color: Color = INK, px: int 
 
 
 class Haken extends Button:
-	func _init() -> void :
+	func _init() -> void:
 		toggle_mode = true
 		focus_mode = Control.FOCUS_NONE
 		custom_minimum_size = Vector2(28, 28)
@@ -1097,8 +1097,8 @@ class Haken extends Button:
 
 		pressed.connect( func(): Sfx.play("click"))
 
-	func _draw() -> void :
-		var kasten: = UiTheme.flat_style(UiTheme.GREEN if button_pressed else UiTheme.CARD_WHITE, 8)
+	func _draw() -> void:
+		var kasten: StyleBoxFlat = UiTheme.flat_style(UiTheme.GREEN if button_pressed else UiTheme.CARD_WHITE, 8)
 		kasten.set_border_width_all(3)
 		kasten.border_color = UiTheme.OUTLINE
 		draw_style_box(kasten, Rect2(Vector2.ZERO, size))
@@ -1107,7 +1107,7 @@ class Haken extends Button:
 
 
 
-		var rand: = 5.0
+		var rand := 5.0
 		draw_texture_rect(UiTheme.check_icon(Color.WHITE, int(size.x)), 
 			Rect2(rand, rand, size.x - rand * 2.0, size.y - rand * 2.0), false)
 
@@ -1117,11 +1117,11 @@ class Haken extends Button:
 
 
 func make_haken(text: String, size: int = 16, color: Color = INK) -> Dictionary:
-	var zeile: = HBoxContainer.new()
+	var zeile := HBoxContainer.new()
 	zeile.add_theme_constant_override("separation", 10)
-	var kaestchen: = Haken.new()
+	var kaestchen := Haken.new()
 	zeile.add_child(kaestchen)
-	var l: = make_label(text, size, color)
+	var l := make_label(text, size, color)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -1136,7 +1136,7 @@ func make_haken(text: String, size: int = 16, color: Color = INK) -> Dictionary:
 	zeile.add_child(l)
 	return {"zeile": zeile, "haken": kaestchen}
 
-var _chat_symbole: = {}
+var _chat_symbole := {}
 
 
 
@@ -1144,12 +1144,12 @@ var _chat_symbole: = {}
 
 
 func chat_symbol(art: String, farbe: Color) -> Texture2D:
-	var f: = farbe.to_html(false)
-	var key: = "%s_%s" % [art, f]
+	var f := farbe.to_html(false)
+	var key := "%s_%s" % [art, f]
 	if _chat_symbole.has(key):
 		return _chat_symbole[key]
-	var strich: = "fill='none' stroke='#%s' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'" % f
-	var innen: = ""
+	var strich := "fill='none' stroke='#%s' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'" % f
+	var innen := ""
 	match art:
 		"blase":
 			innen = "<path d='M6.5 4.5 H17.5 A3.5 3.5 0 0 1 21 8 V13 A3.5 3.5 0 0 1 17.5 16.5 H11.5 L7 20.2 V16.5 H6.5 A3.5 3.5 0 0 1 3 13 V8 A3.5 3.5 0 0 1 6.5 4.5 Z' %s/>" % strich
@@ -1162,30 +1162,30 @@ func chat_symbol(art: String, farbe: Color) -> Texture2D:
 			innen = "<path d='M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5' %s stroke-width='3'/>" % strich.replace(" stroke-width='2.4'", "")
 		"senden":
 			innen = "<path d='M4.5 12 H18 M12.5 6 L18.5 12 L12.5 18' %s stroke-width='3.2'/>" % strich.replace(" stroke-width='2.4'", "")
-	var svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>%s</svg>" % innen
-	var tex: = svg_icon(svg, 3.0)
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>%s</svg>" % innen
+	var tex := svg_icon(svg, 3.0)
 	_chat_symbole[key] = tex
 	return tex
 
 
 
 func wuerfel_symbol(farbe: Color) -> Texture2D:
-	var f: = farbe.to_html(false)
-	var key: = "wuerfel_%s" % f
+	var f := farbe.to_html(false)
+	var key := "wuerfel_%s" % f
 	if _chat_symbole.has(key):
 		return _chat_symbole[key]
-	var augen: = ""
+	var augen := ""
 	for p in [Vector2(8, 8), Vector2(16, 8), Vector2(12, 12), Vector2(8, 16), Vector2(16, 16)]:
 		augen += "<circle cx='%d' cy='%d' r='1.8' fill='#%s'/>" % [p.x, p.y, f]
-	var svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
+	var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>" + \
 	"<rect x='3' y='3' width='18' height='18' rx='4.5' fill='none' stroke='#%s' stroke-width='2.4'/>%s</svg>" % [f, augen]
-	var tex: = svg_icon(svg, 3.0)
+	var tex := svg_icon(svg, 3.0)
 	_chat_symbole[key] = tex
 	return tex
 
 
-func svg_icon(svg: String, scale: = 3.0) -> Texture2D:
-	var img: = Image.new()
+func svg_icon(svg: String, scale := 3.0) -> Texture2D:
+	var img := Image.new()
 	img.load_svg_from_string(svg, scale)
 	return ImageTexture.create_from_image(img)
 
@@ -1193,24 +1193,24 @@ var _grabber_tex: Texture2D
 
 
 func make_slider(min_v: float, max_v: float, step: float) -> HSlider:
-	var s: = HSlider.new()
+	var s := HSlider.new()
 	s.min_value = min_v
 	s.max_value = max_v
 	s.step = step
 	s.custom_minimum_size = Vector2(0, 34)
 	s.focus_mode = Control.FOCUS_NONE
-	var track: = flat_style(TRACK, 9)
+	var track := flat_style(TRACK, 9)
 	track.content_margin_top = 6
 	track.content_margin_bottom = 6
 	s.add_theme_stylebox_override("slider", track)
-	var fill: = flat_style(YELLOW, 9)
+	var fill := flat_style(YELLOW, 9)
 	s.add_theme_stylebox_override("grabber_area", fill)
 	s.add_theme_stylebox_override("grabber_area_highlight", fill)
 	if _grabber_tex == null:
-		var svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>" + \
+		var svg := "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>" + \
 		"<circle cx='16' cy='16' r='12' fill='#%s' stroke='#%s' stroke-width='4'/></svg>" % [
 			CARD_WHITE.to_html(false), OUTLINE.to_html(false)]
-		var img: = Image.new()
+		var img := Image.new()
 		img.load_svg_from_string(svg)
 		_grabber_tex = ImageTexture.create_from_image(img)
 	s.add_theme_icon_override("grabber", _grabber_tex)
@@ -1222,8 +1222,8 @@ func make_slider(min_v: float, max_v: float, step: float) -> HSlider:
 
 
 func make_avatar(pname: String, color: Color, px: int = 48, steam_id: int = 0) -> Control:
-	var p: = PanelContainer.new()
-	var sb: = StyleBoxFlat.new()
+	var p := PanelContainer.new()
+	var sb := StyleBoxFlat.new()
 	sb.bg_color = color
 	sb.set_corner_radius_all(px)
 
@@ -1240,13 +1240,13 @@ func make_avatar(pname: String, color: Color, px: int = 48, steam_id: int = 0) -
 
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	var l: = make_label(pname.substr(0, 1).to_upper(), int(px * 0.5), WHITE, true)
+	var l := make_label(pname.substr(0, 1).to_upper(), int(px * 0.5), WHITE, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
 	if steam_id <= 0:
 		return p
-	var bild: = AvatarBild.new()
+	var bild := AvatarBild.new()
 	bild.steam_id = steam_id
 	bild.initiale = l
 	p.add_child(bild)
@@ -1269,12 +1269,12 @@ func make_avatar(pname: String, color: Color, px: int = 48, steam_id: int = 0) -
 
 
 class AvatarBild extends Control:
-	const SEGMENTE: = 64
-	var steam_id: = 0
+	const SEGMENTE := 64
+	var steam_id := 0
 	var initiale: Label
 	var _tex: Texture2D = null
 
-	func _ready() -> void :
+	func _ready() -> void:
 		set_anchors_preset(Control.PRESET_FULL_RECT)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -1283,11 +1283,11 @@ class AvatarBild extends Control:
 		SteamMgr.avatar_bereit.connect(_auf_avatar)
 		_setzen(SteamMgr.avatar(steam_id))
 
-	func _auf_avatar(id: int) -> void :
+	func _auf_avatar(id: int) -> void:
 		if id == steam_id:
 			_setzen(SteamMgr.avatar(steam_id))
 
-	func _setzen(tex: Texture2D) -> void :
+	func _setzen(tex: Texture2D) -> void:
 		if tex == null:
 			return
 		_tex = tex
@@ -1299,64 +1299,64 @@ class AvatarBild extends Control:
 
 
 
-		var panel: = get_parent() as PanelContainer
+		var panel := get_parent() as PanelContainer
 		if panel == null:
 			return
-		var sb: = panel.get_theme_stylebox("panel")
+		var sb := panel.get_theme_stylebox("panel")
 		if sb is StyleBoxFlat:
 			var kopie: StyleBoxFlat = (sb as StyleBoxFlat).duplicate()
 			kopie.bg_color = UiTheme.OUTLINE
 			panel.add_theme_stylebox_override("panel", kopie)
 
-	func _draw() -> void :
+	func _draw() -> void:
 		if _tex == null or size.x <= 0.0 or size.y <= 0.0:
 			return
 
 
 
-		var r: = minf(size.x, size.y) * 0.5
-		var m: = size * 0.5
-		var punkte: = PackedVector2Array()
-		var uvs: = PackedVector2Array()
+		var r := minf(size.x, size.y) * 0.5
+		var m := size * 0.5
+		var punkte := PackedVector2Array()
+		var uvs := PackedVector2Array()
 		for i in SEGMENTE:
-			var w: = TAU * float(i) / float(SEGMENTE)
-			var richtung: = Vector2(cos(w), sin(w))
+			var w := TAU * float(i) / float(SEGMENTE)
+			var richtung := Vector2(cos(w), sin(w))
 			punkte.append(m + richtung * r)
 
 			uvs.append(Vector2(0.5, 0.5) + richtung * 0.5)
-		var farben: = PackedColorArray([Color.WHITE])
+		var farben := PackedColorArray([Color.WHITE])
 		draw_polygon(punkte, farben, uvs, _tex)
 
 
 func make_badge(text: String, bg: Color = CARD_TINT) -> Control:
-	var sb: = flat_style(bg, 99)
+	var sb := flat_style(bg, 99)
 	sb.corner_detail = 16
 	sb.set_border_width_all(2)
 	sb.border_color = OUTLINE
-	var p: = make_panel(sb)
+	var p := make_panel(sb)
 
-	var l: = make_label(text, 14, INK if bg == CARD_TINT else ON_ACCENT, true)
+	var l := make_label(text, 14, INK if bg == CARD_TINT else ON_ACCENT, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
 
-	var d: = maxf(l.get_minimum_size().x, l.get_minimum_size().y) + 14.0
+	var d := maxf(l.get_minimum_size().x, l.get_minimum_size().y) + 14.0
 	p.custom_minimum_size = Vector2(d, d)
 	p.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return p
 
 
 func make_icon_tile(emoji: String, color: Color, px: int = 56) -> Control:
-	var sb: = flat_style(color, 14)
+	var sb := flat_style(color, 14)
 	sb.set_border_width_all(3)
 	sb.border_color = OUTLINE
 	sb.content_margin_left = 0
 	sb.content_margin_right = 0
 	sb.content_margin_top = 0
 	sb.content_margin_bottom = 0
-	var p: = make_panel(sb)
+	var p := make_panel(sb)
 	p.custom_minimum_size = Vector2(px, px)
-	var l: = make_label(emoji, int(px * 0.52))
+	var l := make_label(emoji, int(px * 0.52))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	p.add_child(l)
@@ -1364,7 +1364,7 @@ func make_icon_tile(emoji: String, color: Color, px: int = 56) -> Control:
 
 
 func make_crown(px: int) -> TextureRect:
-	var t: = TextureRect.new()
+	var t := TextureRect.new()
 	t.texture = icon("res://ui/icons/crown.png")
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -1374,13 +1374,13 @@ func make_crown(px: int) -> TextureRect:
 
 
 
-func make_select(font_size: = 20) -> OptionButton:
-	var ob: = OptionButton.new()
+func make_select(font_size := 20) -> OptionButton:
+	var ob := OptionButton.new()
 
 	ob.focus_mode = Control.FOCUS_NONE
 	ob.add_theme_font_override("font", font_bold)
 	ob.add_theme_font_size_override("font_size", font_size)
-	var sb: = flat_style(CARD_WHITE, 10)
+	var sb := flat_style(CARD_WHITE, 10)
 	sb.set_border_width_all(2)
 	sb.border_color = Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.8)
 	for st in ["normal", "hover", "pressed"]:
@@ -1388,8 +1388,8 @@ func make_select(font_size: = 20) -> OptionButton:
 	ob.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
 		ob.add_theme_color_override(c, INK)
-	var pm: = ob.get_popup()
-	var panel: = flat_style(CARD_WHITE, 10)
+	var pm := ob.get_popup()
+	var panel := flat_style(CARD_WHITE, 10)
 	panel.set_border_width_all(3)
 	panel.border_color = OUTLINE
 	panel.content_margin_left = 6
@@ -1397,7 +1397,7 @@ func make_select(font_size: = 20) -> OptionButton:
 	panel.content_margin_top = 6
 	panel.content_margin_bottom = 6
 	pm.add_theme_stylebox_override("panel", panel)
-	var hover: = flat_style(CARD_TINT, 8)
+	var hover := flat_style(CARD_TINT, 8)
 	hover.content_margin_left = 10
 	hover.content_margin_right = 10
 	hover.content_margin_top = 6
@@ -1414,18 +1414,18 @@ func make_select(font_size: = 20) -> OptionButton:
 	return ob
 
 
-func plain_popup(ob: OptionButton) -> void :
+func plain_popup(ob: OptionButton) -> void:
 	var pm: PopupMenu = ob.get_popup()
 	for i in pm.item_count:
 		pm.set_item_as_radio_checkable(i, false)
 
 
 
-func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
-	var t: = Theme.new()
+func style_file_dialog(fd: FileDialog, ok_text: String) -> void:
+	var t := Theme.new()
 
 
-	var win: = StyleBoxFlat.new()
+	var win := StyleBoxFlat.new()
 	win.bg_color = CARD_WHITE
 	win.set_corner_radius_all(18)
 	win.set_border_width_all(3)
@@ -1439,7 +1439,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_color("title_color", "Window", INK)
 	t.set_font("title_font", "Window", font_black)
 	t.set_font_size("title_font_size", "Window", 24)
-	var close_svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'>" + \
+	var close_svg := "<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'>" + \
 	"<path d='M9 9 L19 19 M19 9 L9 19' stroke='#%s' stroke-width='4' stroke-linecap='round'/></svg>" % OUTLINE.to_html(false)
 	t.set_icon("close", "Window", svg_icon(close_svg, 1.0))
 	t.set_icon("close_pressed", "Window", svg_icon(close_svg, 1.0))
@@ -1450,7 +1450,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 
 
 
-	var panel: = StyleBoxFlat.new()
+	var panel := StyleBoxFlat.new()
 	panel.bg_color = CARD_WHITE
 
 
@@ -1466,7 +1466,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_stylebox("panel", "AcceptDialog", panel)
 
 
-	var tp: = StyleBoxFlat.new()
+	var tp := StyleBoxFlat.new()
 	tp.bg_color = ROW_TINT
 	tp.set_corner_radius_all(12)
 	tp.set_border_width_all(2)
@@ -1481,11 +1481,11 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_stylebox("cursor_unfocused", "Tree", StyleBoxEmpty.new())
 
 
-	var sel: = flat_style(BLUE, 8)
+	var sel := flat_style(BLUE, 8)
 	sel.expand_margin_left = 12
 	t.set_stylebox("selected", "Tree", sel)
 	t.set_stylebox("selected_focus", "Tree", sel)
-	var hov: = flat_style(Color(BLUE.r, BLUE.g, BLUE.b, 0.12), 8)
+	var hov := flat_style(Color(BLUE.r, BLUE.g, BLUE.b, 0.12), 8)
 	hov.expand_margin_left = 12
 	t.set_stylebox("hovered", "Tree", hov)
 	t.set_font("font", "Tree", font_bold)
@@ -1499,7 +1499,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_color("file_icon_color", "FileDialog", INK_SOFT)
 
 
-	var le: = flat_style(CARD_WHITE, 12)
+	var le := flat_style(CARD_WHITE, 12)
 	le.set_border_width_all(2)
 	le.border_color = Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.8)
 	le.content_margin_left = 12
@@ -1514,7 +1514,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 
 
 
-	var tb: = flat_style(CARD_TINT, 10)
+	var tb := flat_style(CARD_TINT, 10)
 	tb.set_border_width_all(2)
 	tb.border_color = Color(OUTLINE.r, OUTLINE.g, OUTLINE.b, 0.55)
 	t.set_stylebox("normal", "Button", tb)
@@ -1542,12 +1542,12 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_font_size("font_size", "OptionButton", 17)
 	for c in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		t.set_color(c, "OptionButton", INK)
-	var arrow_svg: = "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>" + \
+	var arrow_svg := "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>" + \
 	"<path d='M5 8 L10 13 L15 8' fill='none' stroke='#%s' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>" % OUTLINE.to_html(false)
 	t.set_icon("arrow", "OptionButton", svg_icon(arrow_svg, 1.0))
 
 
-	var pm: = StyleBoxFlat.new()
+	var pm := StyleBoxFlat.new()
 	pm.bg_color = CARD_WHITE
 	pm.set_corner_radius_all(12)
 	pm.set_border_width_all(2)
@@ -1569,7 +1569,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 	t.set_color("font_color", "Label", INK)
 	for sb_type in ["VScrollBar", "HScrollBar"]:
 		t.set_stylebox("scroll", sb_type, flat_style(TRACK, 8))
-		var grab: = flat_style(Color(INK_SOFT.r, INK_SOFT.g, INK_SOFT.b, 0.55), 8)
+		var grab := flat_style(Color(INK_SOFT.r, INK_SOFT.g, INK_SOFT.b, 0.55), 8)
 		t.set_stylebox("grabber", sb_type, grab)
 		t.set_stylebox("grabber_highlight", sb_type, flat_style(INK_SOFT, 8))
 		t.set_stylebox("grabber_pressed", sb_type, flat_style(INK_SOFT, 8))
@@ -1588,7 +1588,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 
 
 
-	var fix_ok: = func():
+	var fix_ok := func():
 		if fd.get_ok_button().text != ok_text:
 			fd.get_ok_button().text = ok_text
 	var dlg_tree: Tree = null
@@ -1607,7 +1607,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 
 
 	fd.get_ok_button().minimum_size_changed.connect(fix_ok)
-	var keeper: = Timer.new()
+	var keeper := Timer.new()
 	keeper.wait_time = 0.05
 	keeper.autostart = true
 	fd.add_child(keeper)
@@ -1651,7 +1651,7 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 
 
 			if "--test-file-search" in OS.get_cmdline_user_args():
-				var sim: = Timer.new()
+				var sim := Timer.new()
 				sim.wait_time = 0.6
 				sim.one_shot = true
 				sim.autostart = true
@@ -1660,20 +1660,20 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 					edit.text = "minecraft"
 					edit.text_changed.emit(edit.text)
 
-					var first: = tree.get_root().get_first_child() if tree.get_root() else null
+					var first := tree.get_root().get_first_child() if tree.get_root() else null
 					if first:
 						first.select(0))
 			edit.text_changed.connect( func(txt: String):
-				var q: = txt.strip_edges().to_lower()
-				var it: = tree.get_root().get_first_child() if tree.get_root() else null
+				var q := txt.strip_edges().to_lower()
+				var it := tree.get_root().get_first_child() if tree.get_root() else null
 				while it:
 					it.visible = q == "" or q in it.get_text(0).to_lower()
 					it = it.get_next())
 			edit.text_submitted.connect( func(txt: String):
-				var q: = txt.strip_edges().to_lower()
+				var q := txt.strip_edges().to_lower()
 				if q == "":
 					return
-				var it: = tree.get_root().get_first_child() if tree.get_root() else null
+				var it := tree.get_root().get_first_child() if tree.get_root() else null
 				while it:
 					if it.visible and q in it.get_text(0).to_lower():
 						it.select(0)
@@ -1683,18 +1683,18 @@ func style_file_dialog(fd: FileDialog, ok_text: String) -> void :
 					it = it.get_next())
 
 func _descendants(node: Node) -> Array:
-	var out: = []
+	var out := []
 	for c in node.get_children():
 		out.append(c)
 		out.append_array(_descendants(c))
 	return out
 
 func make_background() -> Control:
-	var bg: = TextureRect.new()
-	var grad: = Gradient.new()
+	var bg := TextureRect.new()
+	var grad := Gradient.new()
 	grad.colors = PackedColorArray([BG, BG_DARK])
 	grad.offsets = PackedFloat32Array([0.0, 1.0])
-	var gt: = GradientTexture2D.new()
+	var gt := GradientTexture2D.new()
 	gt.gradient = grad
 	gt.fill_from = Vector2(0.5, 0.0)
 	gt.fill_to = Vector2(0.5, 1.0)
@@ -1723,7 +1723,7 @@ func make_background() -> Control:
 
 
 
-const SPERR_DIALOG: = {
+const SPERR_DIALOG := {
 	"sac": {
 		"text": "Smart App Control blockiert die Werkzeuge des Spiels.\nStell es in Windows auf вЂћAusвЂњ.", 
 
@@ -1762,67 +1762,67 @@ const SPERR_DIALOG: = {
 	}, 
 }
 
-const SPERR_KNOPF_SPAETER: = "SPГ„TER"
-const SPERR_KNOPF_SAC: = "JETZT DEAKTIVIEREN"
-const SPERR_KNOPF_SAC_PRUEFEN: = "SMART APP CONTROL PRГњFEN"
-const SPERR_KNOPF_ORDNER: = "SPIELORDNER Г–FFNEN"
+const SPERR_KNOPF_SPAETER := "SPГ„TER"
+const SPERR_KNOPF_SAC := "JETZT DEAKTIVIEREN"
+const SPERR_KNOPF_SAC_PRUEFEN := "SMART APP CONTROL PRГњFEN"
+const SPERR_KNOPF_ORDNER := "SPIELORDNER Г–FFNEN"
 
 
 
 
-const SPERR_KOPF_DATEIEN: = "Spieldateien beschГ¤digt"
+const SPERR_KOPF_DATEIEN := "Spieldateien beschГ¤digt"
 
 
 
 
 
-func make_sac_dialog(kopftext: String, art: = "sac") -> Control:
+func make_sac_dialog(kopftext: String, art := "sac") -> Control:
 	if not SPERR_DIALOG.has(art):
 		art = "neutral"
 	var texte: Dictionary = SPERR_DIALOG[art]
-	var dlg: = Control.new()
+	var dlg := Control.new()
 	dlg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dlg.z_index = 70
 
 	dlg.set_meta("sperr_art", art)
-	var dim: = ColorRect.new()
+	var dim := ColorRect.new()
 	dim.color = Color(0.13, 0.12, 0.17, 0.55)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	dlg.add_child(dim)
-	var center: = CenterContainer.new()
+	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dlg.add_child(center)
-	var card: = UiTheme.make_panel(UiTheme.card_style(UiTheme.CARD_WHITE, 18))
+	var card := UiTheme.make_panel(UiTheme.card_style(UiTheme.CARD_WHITE, 18))
 	card.custom_minimum_size = Vector2(640, 0)
 	center.add_child(card)
-	var v: = VBoxContainer.new()
+	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 12)
 	card.add_child(v)
 
-	var kopf: = UiTheme.make_label(SPERR_KOPF_DATEIEN if art == "dateien" else kopftext, 24, UiTheme.INK, true)
+	var kopf := UiTheme.make_label(SPERR_KOPF_DATEIEN if art == "dateien" else kopftext, 24, UiTheme.INK, true)
 	kopf.name = "Kopf"
 	kopf.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	kopf.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(kopf)
 
-	var text: = UiTheme.make_label(String(texte.text), 17, UiTheme.INK_SOFT)
+	var text := UiTheme.make_label(String(texte.text), 17, UiTheme.INK_SOFT)
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(text)
 
 	if String(texte.warn) != "":
-		var warn: = UiTheme.make_label(String(texte.warn), 15, UiTheme.INK_SOFT)
+		var warn := UiTheme.make_label(String(texte.warn), 15, UiTheme.INK_SOFT)
 		warn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		warn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		v.add_child(warn)
 
-	var row: = HBoxContainer.new()
+	var row := HBoxContainer.new()
 	row.name = "Knoepfe"
 	row.add_theme_constant_override("separation", 10)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	v.add_child(row)
-	var spaeter: = UiTheme.make_button(SPERR_KNOPF_SPAETER, "ghost", 18)
+	var spaeter := UiTheme.make_button(SPERR_KNOPF_SPAETER, "ghost", 18)
 	spaeter.pressed.connect( func(): dlg.queue_free())
 	row.add_child(spaeter)
 
@@ -1831,16 +1831,16 @@ func make_sac_dialog(kopftext: String, art: = "sac") -> Control:
 
 
 
-	var ordner_stil: = {"virenschutz": "primary", "neutral": "primary", "richtlinie": "ghost", "dateien": "ghost"}
+	var ordner_stil := {"virenschutz": "primary", "neutral": "primary", "richtlinie": "ghost", "dateien": "ghost"}
 	if ordner_stil.has(art):
-		var ordner: = UiTheme.make_button(SPERR_KNOPF_ORDNER, String(ordner_stil[art]), 18)
+		var ordner := UiTheme.make_button(SPERR_KNOPF_ORDNER, String(ordner_stil[art]), 18)
 		ordner.pressed.connect( func():
 			spielordner_oeffnen()
 			dlg.queue_free())
 		row.add_child(ordner)
 
 	if art == "sac" or art == "neutral":
-		var los: = UiTheme.make_button(SPERR_KNOPF_SAC if art == "sac" else SPERR_KNOPF_SAC_PRUEFEN, 
+		var los := UiTheme.make_button(SPERR_KNOPF_SAC if art == "sac" else SPERR_KNOPF_SAC_PRUEFEN,
 			"primary" if art == "sac" else "ghost", 18)
 		los.pressed.connect( func():
 			sac_einstellung_oeffnen()
@@ -1848,7 +1848,7 @@ func make_sac_dialog(kopftext: String, art: = "sac") -> Control:
 		row.add_child(los)
 
 	if String(texte.fuss) != "":
-		var fuss: = UiTheme.make_label(String(texte.fuss), 15, UiTheme.INK_SOFT)
+		var fuss := UiTheme.make_label(String(texte.fuss), 15, UiTheme.INK_SOFT)
 		fuss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		fuss.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(fuss)
@@ -1857,8 +1857,8 @@ func make_sac_dialog(kopftext: String, art: = "sac") -> Control:
 
 
 
-func spielordner_oeffnen() -> void :
-	var ordner: = PackLoader.tool_path("")
+func spielordner_oeffnen() -> void:
+	var ordner := PackLoader.tool_path("")
 	print("[SAC] Spielordner geoeffnet: %s" % ordner)
 	OS.shell_show_in_file_manager(ordner, true)
 
@@ -1875,9 +1875,9 @@ func spielordner_oeffnen() -> void :
 
 
 
-const DISCORD_URL: = "https://discord.gg/dub-together"
+const DISCORD_URL := "https://discord.gg/dub-together"
 
-func discord_oeffnen() -> void :
+func discord_oeffnen() -> void:
 	print("[Discord] Einladung geoeffnet")
 	OS.shell_open(DISCORD_URL)
 
@@ -1885,14 +1885,14 @@ func discord_oeffnen() -> void :
 
 
 func discord_icon() -> Texture2D:
-	var pfad: = "res://ui/icons/discord_white.png" if dunkel else "res://ui/icons/discord_black.png"
+	var pfad := "res://ui/icons/discord_white.png" if dunkel else "res://ui/icons/discord_black.png"
 	if not ResourceLoader.exists(pfad):
 		return null
 	return load(pfad)
 
 
-func discord_knopf_ausstatten(b: Button, breite: = 22) -> void :
-	var tex: = discord_icon()
+func discord_knopf_ausstatten(b: Button, breite := 22) -> void:
+	var tex := discord_icon()
 	if tex == null:
 		return
 	b.icon = tex
@@ -1902,7 +1902,7 @@ func discord_knopf_ausstatten(b: Button, breite: = 22) -> void :
 
 
 
-func mikro_datenschutz_oeffnen() -> void :
+func mikro_datenschutz_oeffnen() -> void:
 	print("[Mikro] Windows-Datenschutzeinstellung geoeffnet")
 	for adresse in ["ms-settings:privacy-microphone", "ms-settings:sound"]:
 		if OS.shell_open(adresse) == OK:
@@ -1913,14 +1913,14 @@ func mikro_datenschutz_oeffnen() -> void :
 
 
 
-func mikro_pegel_oeffnen() -> void :
+func mikro_pegel_oeffnen() -> void:
 	print("[Mikro] Windows-Sound-Einstellungen geoeffnet")
 	for adresse in ["ms-settings:sound", "ms-settings:sound-devices"]:
 		if OS.shell_open(adresse) == OK:
 			return
 	OS.shell_open("https://support.microsoft.com/windows/fix-sound-problems-in-windows-73025246-b61c-40fb-671a-2535c7cd56c8")
 
-func sac_einstellung_oeffnen() -> void :
+func sac_einstellung_oeffnen() -> void:
 
 
 	PackLoader.sac_einstellung_geoeffnet()
@@ -1930,5 +1930,4 @@ func sac_einstellung_oeffnen() -> void :
 
 	OS.shell_open("https://support.microsoft.com/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions")
 
-v a r   _ v i b e _ w a e h l e n :   =   " a u t o "  
- 
+var _vibe_waehlen := "auto"

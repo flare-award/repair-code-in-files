@@ -1,4 +1,4 @@
-﻿extends Node
+extends Node
 
 
 const PATH = "user://settings.cfg"
@@ -36,9 +36,9 @@ func get_vibe() -> String:
 	return String(data.get("ui_vibe", VIBE_AUTOMATIC))
 
 
-func set_vibe(vibe: String) -> void :
-	vibe = vibe.strip()
-	available_vibes := [VIBE_AUTOMATIC, VIBE_NORMAL, VIBE_HALLOWEEN, VIBE_NEWYEAR]
+func set_vibe(vibe: String) -> void:
+	vibe = vibe.strip_edges()
+	var available_vibes := [VIBE_AUTOMATIC, VIBE_NORMAL, VIBE_HALLOWEEN, VIBE_NEWYEAR]
 	if vibe in available_vibes:
 		data["ui_vibe"] = vibe
 		apply_vibe()
@@ -47,17 +47,17 @@ func set_vibe(vibe: String) -> void :
 		push_error("UngГјltiger Vibes-Modus: " + vibe)
 
 
-func apply_vibe() -> void :
-	current_vibe := data.get("ui_vibe", VIBE_AUTOMATIC)
+func apply_vibe() -> void:
+	var current_vibe := data.get("ui_vibe", VIBE_AUTOMATIC)
 
 
 	switch_to_vibe(current_vibe)
 
 
-func switch_to_vibe(vibe: String) -> void :
+func switch_to_vibe(vibe: String) -> void:
 	if vibe == VIBE_AUTOMATIC:
-		current_vibe := determine_auto_vibe()
-		data["ui_vibe"] := current_vibe
+		var current_vibe := determine_auto_vibe()
+		data["ui_vibe"] = current_vibe
 		apply_vibe()
 	elif vibe == VIBE_NORMAL:
 		apply_normal_vibe()
@@ -69,16 +69,13 @@ func switch_to_vibe(vibe: String) -> void :
 
 func determine_auto_vibe() -> String:
 	# Get current date info
-	var date_str := OS.get_datetime_string_from_system(false, true)
-	var parts := date_str.split(" ")
-	var date_part := parts[0] if parts.size() > 0 else ""
-	var date_parts := date_part.split("/")
-	var month := int(date_parts[0]) if date_parts.size() > 0 else 1
-	var day := int(date_parts[1]) if date_parts.size() > 1 else 1
+	var date := Time.get_date_dict_from_system()
+	var month := int(date.month)
+	var day := int(date.day)
 
 	# Check for holidays
-	is_halloween := month == 10 and day >= 20 and day <= 31
-	is_newyear := (month == 12 and day >= 24) or (month == 1 and day <= 6)
+	var is_halloween := month == 10 and day >= 20 and day <= 31
+	var is_newyear := (month == 12 and day >= 24) or (month == 1 and day <= 6)
 
 	if is_halloween:
 		return VIBE_HALLOWEEN
@@ -100,34 +97,41 @@ func determine_auto_vibe() -> String:
 			return VIBE_NORMAL
 
 
-func apply_normal_vibe() -> void :
+func apply_normal_vibe() -> void:
 	# Apply normal theme - reset all visual elements to default
-	var game: = get_node_or_null("/root/Game")
-	var ui: = get_node_or_null("/root/UI")
+	var game := get_node_or_null("/root/Game")
+	var ui := get_node_or_null("/root/UI")
 	if game and game.has_method("set_theme"):
 		game.set_theme("normal")
 	if ui and ui.has_method("update_vibe"):
 		ui.update_vibe("normal")
 
 
-func apply_halloween_vibe() -> void :
+func apply_halloween_vibe() -> void:
 	# Apply Halloween theme - orange/black colors, decorations
-	var game: = get_node_or_null("/root/Game")
-	var ui: = get_node_or_null("/root/UI")
+	var game := get_node_or_null("/root/Game")
+	var ui := get_node_or_null("/root/UI")
 	if game and game.has_method("set_theme"):
 		game.set_theme("halloween")
 	if ui and ui.has_method("update_vibe"):
 		ui.update_vibe("halloween")
 
 
-func apply_newyear_vibe() -> void :
+func apply_newyear_vibe() -> void:
 	# Apply New Year theme - gold/silver colors, decorations
-	var game: = get_node_or_null("/root/Game")
-	var ui: = get_node_or_null("/root/UI")
+	var game := get_node_or_null("/root/Game")
+	var ui := get_node_or_null("/root/UI")
 	if game and game.has_method("set_theme"):
 		game.set_theme("newyear")
 	if ui and ui.has_method("update_vibe"):
 		ui.update_vibe("newyear")
+
+const HINTERGAUT_AUTOMATIC := "auto"
+const HINTERGAUT_FEST = "fest"
+const HINTERGAUT_HALLOWEEN = "halloween"
+const HINTERGAUT_NEUJAHR = "neujahr"
+const HINTERGAUT_EIGEN = "eigen"
+
 
 var data := {
 	"player_name": "", 
@@ -243,6 +247,7 @@ var data := {
 	"hintergrund_art": "doodle",
 	"hintergrund_custom": "",
 	"watch_skalier": 1.0,
+}
 
 
 # Ergebnis-Skalierung
@@ -250,39 +255,34 @@ func get_watch_skalier() -> float:
 	return float(data.get("watch_skalier", 1.0))
 
 
-func set_watch_skalier(skalier: float) -> void :
+func set_watch_skalier(skalier: float) -> void:
 	skalier = clamp(skalier, 0.5, 3.0)
 	data["watch_skalier"] = skalier
 	apply_watch_skalier()
 	save_settings()
 
 
-func apply_watch_skalier() -> void :
+func apply_watch_skalier() -> void:
 	# Apply scaling to the result window
 	var skalier := data.get("watch_skalier", 1.0)
-	var watch: = get_node_or_null("/root/WatchScreen")
+	var watch := get_node_or_null("/root/WatchScreen")
 	if watch and watch.has_method("set_skalier"):
 		watch.set_skalier(skalier)
-	var record: = get_node_or_null("/root/RecordScreen")
+	var record := get_node_or_null("/root/RecordScreen")
 	if record and record.has_method("set_skalier"):
 		record.set_skalier(skalier)
 
 
 # Hintergrund-Einstellungen
-const const HINTERGAUT_AUTOMATIC: = "auto"
-const HINTERGAUT_FEST = "fest"
-const HINTERGAUT_HALLOWEEN = "halloween"
-const HINTERGAUT_NEUJAHR = "neujahr"
-const HINTERGAUT_EIGEN = "eigen"
 
 
 func get_hintergrund_art() -> String:
 	return String(data.get("hintergrund_art", HINTERGAUT_AUTOMATIC))
 
 
-func set_hintergrund_art(art: String) -> void :
-	art = art.strip()
-	available_arten := [HINTERGAUT_AUTOMATIC, HINTERGAUT_FEST, HINTERGAUT_HALLOWEEN, HINTERGAUT_NEUJAHR, HINTERGAUT_EIGEN]
+func set_hintergrund_art(art: String) -> void:
+	art = art.strip_edges()
+	var available_arten := [HINTERGAUT_AUTOMATIC, HINTERGAUT_FEST, HINTERGAUT_HALLOWEEN, HINTERGAUT_NEUJAHR, HINTERGAUT_EIGEN]
 	if art in available_arten:
 		data["hintergrund_art"] = art
 		apply_hintergrund()
@@ -291,44 +291,54 @@ func set_hintergrund_art(art: String) -> void :
 		push_error("UngГјltiger Hintergrund-Typ: " + art)
 
 
-func apply_hintergrund() -> void :
-	hintergrund_art_val := data.get("hintergrund_art", HINTERGAUT_AUTOMATIC)
+func apply_hintergrund() -> void:
+	var hintergrund_art_val := data.get("hintergrund_art", HINTERGAUT_AUTOMATIC)
 
 
 	switch_to_hintergrund(hintergrund_art_val)
 
 
-func switch_to_hintergrund(art: String) -> void :
+func determine_hintergrund_art_auto() -> String:
+	match determine_auto_vibe():
+		VIBE_HALLOWEEN:
+			return HINTERGAUT_HALLOWEEN
+		VIBE_NEWYEAR:
+			return HINTERGAUT_NEUJAHR
+		_:
+			return HINTERGAUT_FEST
+
+
+func switch_to_hintergrund(art: String) -> void:
 	if art == HINTERGAUT_AUTOMATIC:
 		# Automatic: use seasonal background
 		art = determine_hintergrund_art_auto()
 		data["hintergrund_art"] = art
-		var game: = get_node_or_null("/root/Game")
-		var ui: = get_node_or_null("/root/UI")
+		var game := get_node_or_null("/root/Game")
+		var ui := get_node_or_null("/root/UI")
 		if game and game.has_method("set_background"):
 			game.set_background(art)
 		if ui and ui.has_method("update_background"):
 			ui.update_background(art)
 	elif art == HINTERGAUT_FEST:
 		# Standard background
-		var game: = get_node_or_null("/root/Game")
-		var ui: = get_node_or_null("/root/UI")
+		var game := get_node_or_null("/root/Game")
+		var ui := get_node_or_null("/root/UI")
 		if game and game.has_method("set_background"):
 			game.set_background("fest")
 		if ui and ui.has_method("update_background"):
 			ui.update_background("fest")
 	elif art == HINTERGAUT_HALLOWEEN:
 		# Halloween background
-		var game: = get_node_or_null("/root/Game")
-		var ui: = get_node_or_null("/root/UI")
+		var game := get_node_or_null("/root/Game")
+		var ui := get_node_or_null("/root/UI")
 		if game and game.has_method("set_background"):
 			game.set_background("halloween")
 		if ui and ui.has_method("update_background"):
 			ui.update_background("halloween")
 	elif art == HINTERGAUT_NEUJAHR:
 		# New Year background
-		var game: = get_node_or_null("/root/Game")
-		var ui: = get_node_or_null("/root/UI")
+		var game := get_node_or_null("/root/Game")
+		var ui := get_node_or_null("/root/UI")
 		if game and game.has_method("set_background"):
 			game.set_background("neujahr")
 		if ui and ui.has_method("update_background"):
@@ -337,8 +347,8 @@ func switch_to_hintergrund(art: String) -> void :
 		# Custom background from hintergrund_custom
 		var custom_path := data.get("hintergrund_custom", "")
 		if custom_path != "" and FileAccess.file_exists(custom_path):
-			var game: = get_node_or_null("/root/Game")
-			var ui: = get_node_or_null("/root/UI")
+			var game := get_node_or_null("/root/Game")
+			var ui := get_node_or_null("/root/UI")
 			if game and game.has_method("set_background"):
 				game.set_background(custom_path)
 			if ui and ui.has_method("update_background"):
@@ -347,9 +357,9 @@ func switch_to_hintergrund(art: String) -> void :
 			# Fall back to fest background
 			data["hintergrund_art"] = HINTERGAUT_AUTOMATIC
 			switch_to_hintergrund(HINTERGAUT_FEST)
-}
 
-func _ready() -> void :
+
+func _ready() -> void:
 	load_settings()
 	apply_all()
 
@@ -372,10 +382,10 @@ func _ready() -> void :
 
 
 
-var sprache_automatisch: = false
+var sprache_automatisch := false
 
 
-var _sprache_nur_russisch: = false
+var _sprache_nur_russisch := false
 
 
 
@@ -383,13 +393,13 @@ var _sprache_nur_russisch: = false
 
 signal sprache_gewechselt
 
-var _locale_aktiv: = ""
+var _locale_aktiv := ""
 
 
-func load_settings(system_sprache: = "") -> void :
+func load_settings(system_sprache := "") -> void:
 	if system_sprache == "":
 		system_sprache = OS.get_locale_language()
-	var cfg: = ConfigFile.new()
+	var cfg := ConfigFile.new()
 	var geladen: bool = cfg.load(PATH) == OK
 	if geladen:
 		for k in data.keys():
@@ -444,11 +454,11 @@ func load_settings(system_sprache: = "") -> void :
 
 
 
-const const _STEAM_SPRACHEN: = {
+const _STEAM_SPRACHEN := {
 	"german": "de", "spanish": "es", "latam": "es", "french": "fr", 
 	"brazilian": "pt_BR", "portuguese": "pt_BR", "italian": "it", "russian": "ru", "english": "en", 
 }
-const const _SYSTEM_SPRACHEN: = {
+const _SYSTEM_SPRACHEN := {
 	"de": "de", "es": "es", "fr": "fr", "pt": "pt_BR", "it": "it", "ru": "ru", "en": "en", 
 }
 
@@ -468,7 +478,7 @@ func _passende_sprache(kuerzel: String) -> String:
 
 
 
-func _sprache_migrieren(system_sprache: String) -> void :
+func _sprache_migrieren(system_sprache: String) -> void:
 	data.sprache_gewaehlt = true
 	if String(data.language) != "en":
 		return
@@ -478,10 +488,10 @@ func _sprache_migrieren(system_sprache: String) -> void :
 		data.language = "ru"
 		data.sprache_gewaehlt = false
 
-func sprache_von_steam(steam_sprache: String) -> void :
+func sprache_von_steam(steam_sprache: String) -> void:
 	if not sprache_automatisch or steam_sprache == "":
 		return
-	var neu: = String(_STEAM_SPRACHEN.get(steam_sprache, "en"))
+	var neu := String(_STEAM_SPRACHEN.get(steam_sprache, "en"))
 	if _sprache_nur_russisch:
 
 
@@ -493,11 +503,11 @@ func sprache_von_steam(steam_sprache: String) -> void :
 	data.language = neu
 	apply_all("language")
 
-func save_settings() -> void :
+func save_settings() -> void:
 
 	_speichern_offen = false
 	speicherungen += 1
-	var cfg: = ConfigFile.new()
+	var cfg := ConfigFile.new()
 	for k in data.keys():
 		cfg.set_value("settings", k, data[k])
 	cfg.save(PATH)
@@ -511,17 +521,17 @@ func save_settings() -> void :
 
 
 
-const const VERZOEGERT_SPEICHERN: = ["mic_gain_db", "master_volume", "sfx_volume", "music_volume", "mithoeren_lautstaerke"]
+const VERZOEGERT_SPEICHERN := ["mic_gain_db", "master_volume", "sfx_volume", "music_volume", "mithoeren_lautstaerke"]
 
 
-const const SPEICHERN_NACH_S: = 0.3
+const SPEICHERN_NACH_S := 0.3
 
 
 var _speichern_offen := false
 
 var speicherungen := 0
 
-func _speichern_bald() -> void :
+func _speichern_bald() -> void:
 	if _speichern_offen:
 		return
 	_speichern_offen = true
@@ -529,7 +539,7 @@ func _speichern_bald() -> void :
 
 
 
-func speichern_jetzt() -> void :
+func speichern_jetzt() -> void:
 	if _speichern_offen:
 		save_settings()
 
@@ -541,9 +551,9 @@ func speichern_jetzt() -> void :
 
 
 
-const const MITHOEREN_RASTER: = 0.05
-const const MITHOEREN_MIN: = 0.1
-const const MITHOEREN_VORGABE: = 0.6
+const MITHOEREN_RASTER := 0.05
+const MITHOEREN_MIN := 0.1
+const MITHOEREN_VORGABE := 0.6
 
 
 func mithoeren_an() -> bool:
@@ -566,7 +576,7 @@ func mithoeren_wert() -> float:
 
 
 const COUNTDOWN_WAHL: Array[int] = [0, 1, 2, 3]
-const const COUNTDOWN_VORGABE: = 0
+const COUNTDOWN_VORGABE := 0
 
 
 
@@ -582,11 +592,11 @@ func countdown_s() -> int:
 
 
 
-func _notification(was: int) -> void :
+func _notification(was: int) -> void:
 	if was == NOTIFICATION_WM_CLOSE_REQUEST:
 		speichern_jetzt()
 
-func _exit_tree() -> void :
+func _exit_tree() -> void:
 	speichern_jetzt()
 
 
@@ -607,8 +617,8 @@ func _exit_tree() -> void :
 
 
 
-func mikro_geraet_neu_setzen(grund: = "neu_setzen") -> void :
-	var soll: = String(data.mic_device)
+func mikro_geraet_neu_setzen(grund := "neu_setzen") -> void:
+	var soll := String(data.mic_device)
 	if soll == _eingang_zuletzt:
 		return
 	if soll in eingaenge_liste(grund):
@@ -620,9 +630,9 @@ func mikro_geraet_neu_setzen(grund: = "neu_setzen") -> void :
 
 
 
-func eingang_setzen(geraet: String, grund: String) -> void :
+func eingang_setzen(geraet: String, grund: String) -> void:
 	treiber_aufrufe["eingang_setzen"] += 1
-	var t: = Melder.messpunkt_start("Mikro: Eingang setzen", grund, "Eingang '%s'" % geraet)
+	var t := Melder.messpunkt_start("Mikro: Eingang setzen", grund, "Eingang '%s'" % geraet)
 	AudioServer.input_device = geraet
 	Melder.messpunkt_ende("Mikro: Eingang setzen", grund, t)
 	_eingang_zuletzt = geraet
@@ -664,7 +674,7 @@ func eingang_lesen(wo: String) -> String:
 	treiber_aufrufe["eingang_lesen"] += 1
 	Melder.aufruf_an("Mikro: Eingang lesen (%s)" % wo)
 	var ersatz: Callable = treiber_ersatz.get("eingang_lesen", Callable())
-	var geraet: = String(ersatz.call()) if ersatz.is_valid() else String(AudioServer.input_device)
+	var geraet := String(ersatz.call()) if ersatz.is_valid() else String(AudioServer.input_device)
 	Melder.aufruf_aus()
 	return geraet
 
@@ -672,7 +682,7 @@ func eingang_lesen(wo: String) -> String:
 
 
 
-const const LISTE_MAX_ALTER_MS: = 5000
+const LISTE_MAX_ALTER_MS := 5000
 var _eingaenge := PackedStringArray()
 
 var _eingaenge_ms := -1
@@ -686,13 +696,13 @@ var _ausgaenge_ms := -1
 
 
 
-func eingaenge_liste(wo: String, frisch: = false) -> PackedStringArray:
+func eingaenge_liste(wo: String, frisch := false) -> PackedStringArray:
 	if not frisch and _eingaenge_ms >= 0 and Time.get_ticks_msec() - _eingaenge_ms < LISTE_MAX_ALTER_MS:
 		return _eingaenge
 	treiber_aufrufe["eingaenge"] += 1
 	Melder.aufruf_an("Mikro: Geraeteliste lesen (%s)" % wo)
 	var ersatz: Callable = treiber_ersatz.get("eingaenge", Callable())
-	var liste: = PackedStringArray(ersatz.call()) if ersatz.is_valid() else AudioServer.get_input_device_list()
+	var liste := PackedStringArray(ersatz.call()) if ersatz.is_valid() else AudioServer.get_input_device_list()
 	Melder.aufruf_aus()
 	if _liste_merken(liste):
 		_eingaenge = liste
@@ -713,19 +723,19 @@ func _liste_merken(liste: PackedStringArray) -> bool:
 	return liste.size() > 1
 
 
-func eingaenge_vergessen() -> void :
+func eingaenge_vergessen() -> void:
 	_eingaenge_ms = -1
 	_ausgaenge_ms = -1
 
 
 
-func ausgaenge_liste(wo: String, frisch: = false) -> PackedStringArray:
+func ausgaenge_liste(wo: String, frisch := false) -> PackedStringArray:
 	if not frisch and _ausgaenge_ms >= 0 and Time.get_ticks_msec() - _ausgaenge_ms < LISTE_MAX_ALTER_MS:
 		return _ausgaenge
 	treiber_aufrufe["ausgaenge"] += 1
 	Melder.aufruf_an("Audio: Ausgabeliste lesen (%s)" % wo)
 	var ersatz: Callable = treiber_ersatz.get("ausgaenge", Callable())
-	var liste: = PackedStringArray(ersatz.call()) if ersatz.is_valid() else AudioServer.get_output_device_list()
+	var liste := PackedStringArray(ersatz.call()) if ersatz.is_valid() else AudioServer.get_output_device_list()
 	Melder.aufruf_aus()
 	if _liste_merken(liste):
 		_ausgaenge = liste
@@ -738,7 +748,7 @@ func ausgaenge_liste(wo: String, frisch: = false) -> PackedStringArray:
 
 
 
-var _ausgang_zuletzt: = "Default"
+var _ausgang_zuletzt := "Default"
 
 
 
@@ -750,14 +760,14 @@ var _ausgang_zuletzt: = "Default"
 
 
 
-func ausgang_nachziehen(wo: String) -> void :
-	var soll_aus: = String(data.output_device)
+func ausgang_nachziehen(wo: String) -> void:
+	var soll_aus := String(data.output_device)
 	if soll_aus != _ausgang_zuletzt and soll_aus in ausgaenge_liste(wo):
 		ausgang_setzen(soll_aus, wo)
 
 
 
-func ausgang_setzen(geraet: String, wo: String) -> void :
+func ausgang_setzen(geraet: String, wo: String) -> void:
 	treiber_aufrufe["ausgang_setzen"] += 1
 	Melder.aufruf_an("Audio: Ausgang setzen (%s)" % wo)
 	AudioServer.output_device = geraet
@@ -767,10 +777,10 @@ func ausgang_setzen(geraet: String, wo: String) -> void :
 
 
 func mikro_geraet_weicht_ab() -> bool:
-	var soll: = String(data.mic_device)
+	var soll := String(data.mic_device)
 	if soll == "" or soll == "Default":
 		return false
-	var game_l: = get_node_or_null("/root/Game")
+	var game_l := get_node_or_null("/root/Game")
 	if game_l == null or not game_l.mikro_laeuft():
 		return false
 	if eingang_lesen("wache") == soll:
@@ -778,28 +788,28 @@ func mikro_geraet_weicht_ab() -> bool:
 	return soll in eingaenge_liste("wache")
 
 func mikro_geraet_sichern() -> bool:
-	var soll: = String(data.mic_device)
+	var soll := String(data.mic_device)
 	if soll == "" or soll == "Default":
 		return false
 
 
 
-	var game_l: = get_node_or_null("/root/Game")
+	var game_l := get_node_or_null("/root/Game")
 	if game_l == null or not game_l.mikro_laeuft():
 		return false
 
-	var vorher: = eingang_lesen("sichern")
+	var vorher := eingang_lesen("sichern")
 	if vorher == soll:
 		return false
 	if not (soll in eingaenge_liste("sichern")):
 
-		var game_w: = get_node_or_null("/root/Game")
+		var game_w := get_node_or_null("/root/Game")
 		if game_w and game_w.has_method("mikro_notiz"):
 			game_w.mikro_notiz("Eingestelltes Mikro \"%s\" ist nicht angeschlossen, es laeuft \"%s\"" % [
 				soll, vorher])
 		return false
 	eingang_setzen(soll, "sichern")
-	var game: = get_node_or_null("/root/Game")
+	var game := get_node_or_null("/root/Game")
 	if game and game.has_method("mikro_notiz"):
 		game.mikro_notiz("Mikro war auf \"%s\" gerutscht, zurueckgesetzt auf \"%s\"" % [vorher, soll])
 	push_warning("[Mikro] Eingang war auf \"%s\" gerutscht, zurueckgesetzt auf \"%s\"" % [vorher, soll])
@@ -809,8 +819,8 @@ func mikro_geraet_sichern() -> bool:
 
 
 
-func apply_all(key: = "") -> void :
-	var alles: = key == ""
+func apply_all(key := "") -> void:
+	var alles := key == ""
 
 
 
@@ -820,7 +830,7 @@ func apply_all(key: = "") -> void :
 
 
 
-	var game_m: = get_node_or_null("/root/Game")
+	var game_m := get_node_or_null("/root/Game")
 	var strom_laeuft: bool = game_m != null and game_m.mikro_laeuft()
 
 
@@ -855,7 +865,7 @@ func apply_all(key: = "") -> void :
 
 
 
-	var soll: = String(data.mic_device)
+	var soll := String(data.mic_device)
 	if (alles or key == "mic_device") and not strom_laeuft and not strom_erneuert and not alt_lebt\
 	and soll != _eingang_zuletzt and soll in eingaenge_liste("einstellungen"):
 
@@ -866,7 +876,7 @@ func apply_all(key: = "") -> void :
 		ausgang_nachziehen("einstellungen")
 
 
-	var game: = get_node_or_null("/root/Game")
+	var game := get_node_or_null("/root/Game")
 	if game and game.has_method("set_mic_gain_db"):
 		game.set_mic_gain_db(data.mic_gain_db)
 
@@ -874,17 +884,17 @@ func apply_all(key: = "") -> void :
 	AudioServer.set_bus_mute(0, mv <= 0.01)
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(mv, 0.01)))
 
-	var sfx_bus: = AudioServer.get_bus_index("SFX")
+	var sfx_bus := AudioServer.get_bus_index("SFX")
 	if sfx_bus >= 0:
 		var v: float = clampf(data.sfx_volume, 0.0, 1.0)
 		AudioServer.set_bus_mute(sfx_bus, v <= 0.01)
 		AudioServer.set_bus_volume_db(sfx_bus, linear_to_db(maxf(v, 0.01)))
 
-	var music: = get_node_or_null("/root/Music")
+	var music := get_node_or_null("/root/Music")
 	if music:
 		music.set_user_volume(data.music_volume)
 
-	var loc: = String(data.language)
+	var loc := String(data.language)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--lang="):
 			loc = a.substr(7)
@@ -895,7 +905,7 @@ func apply_all(key: = "") -> void :
 		sprache_gewechselt.emit()
 	_locale_aktiv = loc
 
-	var want_vsync: = DisplayServer.VSYNC_ENABLED if data.vsync else DisplayServer.VSYNC_DISABLED
+	var want_vsync := DisplayServer.VSYNC_ENABLED if data.vsync else DisplayServer.VSYNC_DISABLED
 	if DisplayServer.window_get_vsync_mode() != want_vsync:
 		DisplayServer.window_set_vsync_mode(want_vsync)
 	Engine.max_fps = int(data.fps_limit)
@@ -910,23 +920,12 @@ func apply_all(key: = "") -> void :
 
 
 
-var fenstermodus_laufend: = "windowed"
+var fenstermodus_laufend := "windowed"
 
 
 
 
-var fenstermodus_anwendungen: = 0
-
-
-
-
-
-
-
-
-
-
-const const FENSTER_STEHT_S: = 10.0
+var fenstermodus_anwendungen := 0
 
 
 
@@ -934,18 +933,29 @@ const const FENSTER_STEHT_S: = 10.0
 
 
 
-const const FENSTER_MARKE: = "user://fenster_wechsel.marke"
 
 
-var _fenster_marke_nr: = 0
 
-var _fenster_krume: = ""
-
+const FENSTER_STEHT_S := 10.0
 
 
 
 
-var fenster_anwenden_ersatz: = Callable()
+
+
+
+const FENSTER_MARKE := "user://fenster_wechsel.marke"
+
+
+var _fenster_marke_nr := 0
+
+var _fenster_krume := ""
+
+
+
+
+
+var fenster_anwenden_ersatz := Callable()
 
 
 
@@ -957,7 +967,7 @@ signal fenstermodus_geaendert
 
 
 
-const const SOFORT_KRUME: = "Einstellungen: Fenstermodus sofort"
+const SOFORT_KRUME := "Einstellungen: Fenstermodus sofort"
 
 
 
@@ -967,57 +977,54 @@ const const SOFORT_KRUME: = "Einstellungen: Fenstermodus sofort"
 
 
 
-const const FENSTER_SOFORT_VOR_S: = 0.25
+const FENSTER_SOFORT_VOR_S := 0.25
 
 
 
-const const FENSTER_SOFORT_NACH_S: = 0.1
-
-
-
-
-
-
-
-const const FENSTER_SOFORT_WIEDERHER_S: = 0.5
-
-const const FENSTER_SOFORT_TAKT_S: = 1.0
-
-
-const const FENSTER_SOFORT_NOTFALL_S: = 2.0
+const FENSTER_SOFORT_NACH_S := 0.1
 
 
 
 
-const const FENSTER_PULS_LUFT_S: = 6.0
+
+
+
+const FENSTER_SOFORT_WIEDERHER_S := 0.5
+
+const FENSTER_SOFORT_TAKT_S := 1.0
+
+
+const FENSTER_SOFORT_NOTFALL_S := 2.0
 
 
 
 
-const const FENSTER_ALTER_WEG: = ["rechner", "instanz", "neustart"]
+const FENSTER_PULS_LUFT_S := 6.0
 
 
-var fenster_sofort_grund_ersatz: = Callable()
 
-var fenster_sofort_wechsel: = 0
-var _sofort_laeuft: = false
+
+const FENSTER_ALTER_WEG := ["rechner", "instanz", "neustart"]
+
+
+var fenster_sofort_grund_ersatz := Callable()
+
+var fenster_sofort_wechsel := 0
+var _sofort_laeuft := false
 var _sofort_takt: Timer
 
 
-var _sofort_grund_gemeldet: = ""
+var _sofort_grund_gemeldet := ""
 
 
-var _start_neustart_folgt: = false
+var _start_neustart_folgt := false
 
-var _zeichnen_aus: = false
-var _zeichnen_nr: = 0
-
-
-
-var _bildschirm_bei_auswahl: = -1
+var _zeichnen_aus := false
+var _zeichnen_nr := 0
 
 
 
+var _bildschirm_bei_auswahl := -1
 
 
 
@@ -1038,8 +1045,11 @@ var _bildschirm_bei_auswahl: = -1
 
 
 
-func fenstermodus_uebernehmen(anlass: String) -> void :
-	var modus: = String(data.window_mode)
+
+
+
+func fenstermodus_uebernehmen(anlass: String) -> void:
+	var modus := String(data.window_mode)
 	if not fenstermodus_wartet():
 
 
@@ -1047,7 +1057,7 @@ func fenstermodus_uebernehmen(anlass: String) -> void :
 			fenstermodus_laufend = modus
 		_sofort_takt_halten(false)
 		return
-	var grund: = fenster_sofort_grund()
+	var grund := fenster_sofort_grund()
 	if grund in FENSTER_ALTER_WEG:
 		_sofort_takt_halten(false)
 		_sofort_grund_melden(modus, grund, anlass)
@@ -1060,7 +1070,7 @@ func fenstermodus_uebernehmen(anlass: String) -> void :
 	_sofort_grund_gemeldet = ""
 	_fenster_sofort_wechseln(anlass)
 
-func _sofort_grund_melden(modus: String, grund: String, anlass: String) -> void :
+func _sofort_grund_melden(modus: String, grund: String, anlass: String) -> void:
 	if grund == _sofort_grund_gemeldet:
 		return
 	_sofort_grund_gemeldet = grund
@@ -1069,7 +1079,7 @@ func _sofort_grund_melden(modus: String, grund: String, anlass: String) -> void 
 	else:
 		print("[Fenster] Sofort-Wechsel auf %s wartet (%s, Anlass %s)" % [modus, grund, anlass])
 
-func _sofort_takt_halten(an: bool) -> void :
+func _sofort_takt_halten(an: bool) -> void:
 	if _sofort_takt == null:
 		return
 	if an and _sofort_takt.is_stopped():
@@ -1096,7 +1106,7 @@ func sofort_takt_laeuft() -> bool:
 
 
 
-func fenster_sofort_grund(mit_lauf: = true) -> String:
+func fenster_sofort_grund(mit_lauf := true) -> String:
 	if mit_lauf and _sofort_laeuft:
 		return "laeuft"
 	if fenster_sofort_grund_ersatz.is_valid():
@@ -1107,10 +1117,10 @@ func fenster_sofort_grund(mit_lauf: = true) -> String:
 		return "instanz"
 	if _start_neustart_folgt:
 		return "neustart"
-	var main: = get_tree().current_scene
+	var main := get_tree().current_scene
 	if main == null or not main.has_method("fenster_sofort_sperre"):
 		return "ort"
-	var sperre: = String(main.fenster_sofort_sperre())
+	var sperre := String(main.fenster_sofort_sperre())
 	if sperre != "":
 		return sperre
 
@@ -1148,11 +1158,11 @@ func fenster_sofort_grund(mit_lauf: = true) -> String:
 
 
 
-func _fenster_sofort_wechseln(anlass: String) -> void :
+func _fenster_sofort_wechseln(anlass: String) -> void:
 	_sofort_laeuft = true
 	fenster_sofort_wechsel += 1
-	var modus: = String(data.window_mode)
-	var ersatz: = fenster_anwenden_ersatz.is_valid()
+	var modus := String(data.window_mode)
+	var ersatz := fenster_anwenden_ersatz.is_valid()
 	_bildschirm_nachziehen(modus)
 
 
@@ -1178,7 +1188,7 @@ func _fenster_sofort_wechseln(anlass: String) -> void :
 	await get_tree().create_timer(FENSTER_SOFORT_VOR_S).timeout
 
 
-	var grund: = fenster_sofort_grund(false)
+	var grund := fenster_sofort_grund(false)
 	modus = String(data.window_mode)
 	if grund != "" or not fenstermodus_wartet():
 		_zeichnen_fortsetzen()
@@ -1217,9 +1227,9 @@ func _fenster_sofort_wechseln(anlass: String) -> void :
 
 
 
-func _zeichnen_anhalten() -> void :
+func _zeichnen_anhalten() -> void:
 	_zeichnen_nr += 1
-	var nr: = _zeichnen_nr
+	var nr := _zeichnen_nr
 	_zeichnen_aus = true
 	RenderingServer.render_loop_enabled = false
 	get_tree().create_timer(FENSTER_SOFORT_NOTFALL_S).timeout.connect( func():
@@ -1227,7 +1237,7 @@ func _zeichnen_anhalten() -> void :
 			push_warning("[Fenster] Zeichnen nach %.1f s noch angehalten, wieder an" % FENSTER_SOFORT_NOTFALL_S)
 			_zeichnen_fortsetzen())
 
-func _zeichnen_fortsetzen() -> void :
+func _zeichnen_fortsetzen() -> void:
 	_zeichnen_aus = false
 	RenderingServer.render_loop_enabled = true
 
@@ -1275,8 +1285,8 @@ func _zeichnen_fortsetzen() -> void :
 
 
 
-func _fenstermodus_beim_start(hat_geraet: = RenderingServer.get_rendering_device() != null) -> void :
-	var modus: = String(data.window_mode)
+func _fenstermodus_beim_start(hat_geraet := RenderingServer.get_rendering_device() != null) -> void:
+	var modus := String(data.window_mode)
 	_start_neustart_folgt = false
 
 	_fensterlage_lauf += 1
@@ -1285,11 +1295,11 @@ func _fenstermodus_beim_start(hat_geraet: = RenderingServer.get_rendering_device
 	_fensterlage_log(_bildschirme_zeile(modus))
 
 
-	var mit_marke: = not Melder.zweite_instanz
-	var gesperrt: = mit_marke and _fenster_sperre_pruefen(modus)
+	var mit_marke := not Melder.zweite_instanz
+	var gesperrt := mit_marke and _fenster_sperre_pruefen(modus)
 
 
-	var sofort_sperre: = String(data.get("fenster_sofort_sperre", ""))
+	var sofort_sperre := String(data.get("fenster_sofort_sperre", ""))
 	if sofort_sperre != "":
 		print("[Fenster] Sofort-Wechsel auf diesem Rechner gesperrt (%s), Fenstermodus nur beim Start" % sofort_sperre)
 	if gesperrt:
@@ -1303,8 +1313,8 @@ func _fenstermodus_beim_start(hat_geraet: = RenderingServer.get_rendering_device
 		fenstermodus_laufend = "windowed"
 		_start_neustart_folgt = true
 		return
-	var ersatz: = fenster_anwenden_ersatz.is_valid()
-	var wechsel: = ersatz or _fenster_muss_wechseln()
+	var ersatz := fenster_anwenden_ersatz.is_valid()
+	var wechsel := ersatz or _fenster_muss_wechseln()
 
 
 	if wechsel and mit_marke:
@@ -1323,7 +1333,7 @@ func _fenstermodus_beim_start(hat_geraet: = RenderingServer.get_rendering_device
 
 
 	if "--test-fenster" in OS.get_cmdline_user_args():
-		var s2: = DisplayServer.window_get_current_screen()
+		var s2 := DisplayServer.window_get_current_screen()
 		print("[Fenster] %s: %s bei %s | Bildschirm %s bei %s" % [
 			data.window_mode, DisplayServer.window_get_size(), DisplayServer.window_get_position(), 
 			DisplayServer.screen_get_size(s2), DisplayServer.screen_get_position(s2)])
@@ -1334,14 +1344,14 @@ func _fenstermodus_beim_start(hat_geraet: = RenderingServer.get_rendering_device
 
 
 func _fenster_sperre_pruefen(modus: String) -> bool:
-	var marke: = fenster_marke_lesen()
+	var marke := fenster_marke_lesen()
 	if marke.is_empty():
 		return false
 	_fenster_marke_loeschen()
-	var phase: = String(marke.phase)
-	var live: = String(marke.art) == "live"
-	var welcher: = "dem Sofort-Wechsel" if live else "dem Wechsel"
-	var wann: = "beim %s" % welcher.trim_prefix("dem ") if phase == "wechsel"\
+	var phase := String(marke.phase)
+	var live := String(marke.art) == "live"
+	var welcher := "dem Sofort-Wechsel" if live else "dem Wechsel"
+	var wann := "beim %s" % welcher.trim_prefix("dem ") if phase == "wechsel"\
 	else "bis %d s nach %s" % [int(FENSTER_STEHT_S), welcher]
 
 
@@ -1386,8 +1396,8 @@ func _fenster_sperre_pruefen(modus: String) -> bool:
 func _sofort_sperre_verdient(marke: Dictionary) -> bool:
 	if String(data.get("fenster_sofort_sperre", "")) != "":
 		return false
-	var live: = String(marke.art) == "live"
-	var phase: = String(marke.phase)
+	var live := String(marke.art) == "live"
+	var phase := String(marke.phase)
 	if not (phase == "wechsel" or (live and phase == "bilder")):
 		return false
 	if not ist_wechsel_krume(Melder.krume_kern(Melder.letzter_schritt_vorher()), live):
@@ -1404,7 +1414,7 @@ func _sofort_sperre_verdient(marke: Dictionary) -> bool:
 
 
 static func ist_wechsel_krume(krume: String, live: bool) -> bool:
-	var anfang: = SOFORT_KRUME if live else "Start: Fenstermodus "
+	var anfang := SOFORT_KRUME if live else "Start: Fenstermodus "
 	if krume.begins_with(anfang):
 		return live or krume.contains(" wird angewendet")
 	return live and krume.length() >= 27 and anfang.begins_with(krume)
@@ -1421,7 +1431,7 @@ static func ist_wechsel_krume(krume: String, live: bool) -> bool:
 static func _lebte_nach_sofort_wechsel(marke_zeit: float, puls: Dictionary, haenger: Dictionary) -> bool:
 	if marke_zeit <= 0.0 or puls.is_empty():
 		return false
-	var ende: = float(puls.get("zeit", 0.0))
+	var ende := float(puls.get("zeit", 0.0))
 	if not haenger.is_empty() and bool(haenger.get("laeuft", false)):
 		ende -= float(haenger.get("sekunden", 0))
 	return ende - marke_zeit > FENSTER_STEHT_S + FENSTER_PULS_LUFT_S
@@ -1431,19 +1441,19 @@ static func _lebte_nach_sofort_wechsel(marke_zeit: float, puls: Dictionary, haen
 
 
 
-func _fenster_sofort_sperren(marke: Dictionary, wann: String) -> void :
+func _fenster_sofort_sperren(marke: Dictionary, wann: String) -> void:
 	data.fenster_sofort_sperre = "%s|%s|%s|%s" % [Time.get_datetime_string_from_system(false, true), 
 		marke.phase, marke.modus, ProjectSettings.get_setting("application/config/version", "?")]
 	save_settings()
 
-	var text: = "Start: Sofort-Wechsel ab jetzt gesperrt (starb %s auf %s)" % [wann, marke.modus]
+	var text := "Start: Sofort-Wechsel ab jetzt gesperrt (starb %s auf %s)" % [wann, marke.modus]
 	print("[Fenster] %s (%s)" % [text, data.fenster_sofort_sperre])
 	push_warning("[Fenster] " + text)
 	Melder.schritt(text)
 
 
 
-func _fenster_wechsel_ueberwachen(modus: String, szene: Node) -> void :
+func _fenster_wechsel_ueberwachen(modus: String, szene: Node) -> void:
 	if szene != null and not szene.is_node_ready():
 		_fenster_marke_setzen("szene", modus)
 		szene.ready.connect(_fenster_bilder_abwarten.bind(modus), CONNECT_ONE_SHOT)
@@ -1451,11 +1461,11 @@ func _fenster_wechsel_ueberwachen(modus: String, szene: Node) -> void :
 		_fenster_bilder_abwarten(modus)
 
 
-func _fenster_bilder_abwarten(modus: String, art: = "start") -> void :
-	var live: = art == "live"
+func _fenster_bilder_abwarten(modus: String, art := "start") -> void:
+	var live := art == "live"
 	_fenster_marke_setzen("bilder", modus, art)
-	var nr: = _fenster_marke_nr
-	var krume: = _fenster_krume
+	var nr := _fenster_marke_nr
+	var krume := _fenster_krume
 	get_tree().create_timer(FENSTER_STEHT_S).timeout.connect( func():
 		if nr != _fenster_marke_nr:
 			return
@@ -1474,12 +1484,12 @@ func _fenster_bilder_abwarten(modus: String, art: = "start") -> void :
 
 
 
-func _fenster_marke_setzen(phase: String, modus: String, art: = "start") -> void :
+func _fenster_marke_setzen(phase: String, modus: String, art := "start") -> void:
 	_fenster_marke_nr += 1
-	var f: = FileAccess.open(FENSTER_MARKE, FileAccess.WRITE)
+	var f := FileAccess.open(FENSTER_MARKE, FileAccess.WRITE)
 	if f == null:
 		return
-	var inhalt: = "%s|%s" % [phase, modus]
+	var inhalt := "%s|%s" % [phase, modus]
 	if art == "live":
 		inhalt += "|live|%d" % int(Time.get_unix_time_from_system())
 	f.store_string(inhalt)
@@ -1491,13 +1501,13 @@ func _fenster_marke_setzen(phase: String, modus: String, art: = "start") -> void
 func fenster_marke_lesen() -> Dictionary:
 	if not FileAccess.file_exists(FENSTER_MARKE):
 		return {}
-	var teile: = FileAccess.get_file_as_string(FENSTER_MARKE).strip_edges().split("|")
+	var teile := FileAccess.get_file_as_string(FENSTER_MARKE).strip_edges().split("|")
 	return {"phase": teile[0] if teile[0] in ["wechsel", "szene", "bilder"] else "wechsel", 
 		"modus": teile[1] if teile.size() > 1 else "?", 
 		"art": "live" if teile.size() > 2 and teile[2] == "live" else "start", 
 		"zeit": teile[3].to_float() if teile.size() > 3 and teile[3].is_valid_float() else 0.0}
 
-func _fenster_marke_loeschen() -> void :
+func _fenster_marke_loeschen() -> void:
 	if FileAccess.file_exists(FENSTER_MARKE):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(FENSTER_MARKE))
 
@@ -1519,15 +1529,15 @@ func sparsamer_neustart_folgt(hat_geraet: bool) -> bool:
 
 
 
-func _ziel_bildschirm(anzahl: = DisplayServer.get_screen_count(), 
-		jetzt: = DisplayServer.window_get_current_screen()) -> int:
-	var gemerkt: = int(data.get("fenster_bildschirm", -1))
+func _ziel_bildschirm(anzahl := DisplayServer.get_screen_count(),
+		jetzt := DisplayServer.window_get_current_screen()) -> int:
+	var gemerkt := int(data.get("fenster_bildschirm", -1))
 	return gemerkt if gemerkt >= 0 and gemerkt < anzahl else jetzt
 
 
 
 
-func fenster_bildschirm_merken(bildschirm: = DisplayServer.window_get_current_screen()) -> void :
+func fenster_bildschirm_merken(bildschirm := DisplayServer.window_get_current_screen()) -> void:
 	data.fenster_bildschirm = bildschirm
 
 
@@ -1546,11 +1556,11 @@ func _fenster_bildschirm_jetzt() -> int:
 
 
 
-func _bildschirm_nachziehen(modus: String) -> void :
+func _bildschirm_nachziehen(modus: String) -> void:
 	if _bildschirm_bei_auswahl < 0 or not ist_randlos(modus) or ist_randlos(fenstermodus_laufend):
 		return
-	var jetzt: = _fenster_bildschirm_jetzt()
-	var gemerkt: = int(data.get("fenster_bildschirm", -1))
+	var jetzt := _fenster_bildschirm_jetzt()
+	var gemerkt := int(data.get("fenster_bildschirm", -1))
 	if jetzt < 0 or jetzt == gemerkt:
 		return
 	print("[Fenster] Sofort-Wechsel: Fenster steht jetzt auf Bildschirm %d, gewaehlt auf %d, gemerkt war %d. Vollbild kommt auf %d" % [
@@ -1599,12 +1609,12 @@ func fenstermodus_wartet() -> bool:
 
 
 
-func _fenstermodus_anwenden(art: = "start") -> bool:
+func _fenstermodus_anwenden(art := "start") -> bool:
 	fenstermodus_anwendungen += 1
 
 
 	_fensterlage_lauf += 1
-	var cur: = DisplayServer.window_get_mode()
+	var cur := DisplayServer.window_get_mode()
 
 
 
@@ -1615,8 +1625,8 @@ func _fenstermodus_anwenden(art: = "start") -> bool:
 
 	if cur == DisplayServer.WINDOW_MODE_MINIMIZED:
 		return false
-	var randlos: = DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS)
-	var ziel_randlos: = ist_randlos(String(data.window_mode))
+	var randlos := DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS)
+	var ziel_randlos := ist_randlos(String(data.window_mode))
 
 
 	if not _fenster_muss_wechseln():
@@ -1626,7 +1636,7 @@ func _fenstermodus_anwenden(art: = "start") -> bool:
 
 
 	if Melder.is_node_ready():
-		var technik: = "Randlosfenster" if ziel_randlos else "Fenster mit Rahmen"
+		var technik := "Randlosfenster" if ziel_randlos else "Fenster mit Rahmen"
 		if art == "sofort":
 			_fenster_krume = "%s auf %s als %s (Modus jetzt %d, randlos %s)" % [
 				SOFORT_KRUME, data.window_mode, technik, cur, randlos]
@@ -1653,7 +1663,7 @@ func _fenstermodus_anwenden(art: = "start") -> bool:
 
 
 
-	var scr: = DisplayServer.window_get_current_screen()
+	var scr := DisplayServer.window_get_current_screen()
 	if randlos:
 		_fenster_eingriff("rahmenlos", false)
 	if DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]:
@@ -1668,7 +1678,7 @@ func _fenstermodus_anwenden(art: = "start") -> bool:
 
 
 func _fenster_muss_wechseln() -> bool:
-	var cur: = DisplayServer.window_get_mode()
+	var cur := DisplayServer.window_get_mode()
 	if cur == DisplayServer.WINDOW_MODE_MINIMIZED:
 		return false
 	if ist_randlos(String(data.window_mode)):
@@ -1683,7 +1693,7 @@ func _fenster_muss_wechseln() -> bool:
 
 var fenster_eingriffe: Array[String] = []
 
-func _fenster_eingriff(art: String, wert: Variant) -> void :
+func _fenster_eingriff(art: String, wert: Variant) -> void:
 	fenster_eingriffe.append("%s=%s@%d" % [art, wert, DisplayServer.window_get_mode()])
 	if fenster_eingriffe.size() > 32:
 		fenster_eingriffe.pop_front()
@@ -1703,9 +1713,9 @@ func _fenster_eingriff(art: String, wert: Variant) -> void :
 
 
 
-var _fenster_rect: = Rect2i()
+var _fenster_rect := Rect2i()
 
-func _fenster_merken() -> void :
+func _fenster_merken() -> void:
 	if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
 		return
 	if DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS):
@@ -1718,8 +1728,8 @@ func _fenster_merken() -> void :
 
 
 
-func _fenster_zurueck(scr: = DisplayServer.window_get_current_screen()) -> void :
-	var ziel: = fenster_ziel_rect(_fenster_rect, DisplayServer.screen_get_usable_rect(scr))
+func _fenster_zurueck(scr := DisplayServer.window_get_current_screen()) -> void:
+	var ziel := fenster_ziel_rect(_fenster_rect, DisplayServer.screen_get_usable_rect(scr))
 	if ziel.size.x < 200 or ziel.size.y < 200:
 		return
 	if DisplayServer.window_get_size() != ziel.size:
@@ -1733,12 +1743,12 @@ func _fenster_zurueck(scr: = DisplayServer.window_get_current_screen()) -> void 
 
 
 static func fenster_ziel_rect(gemerkt: Rect2i, nutzbar: Rect2i) -> Rect2i:
-	var gueltig: = gemerkt.size.x >= 200 and gemerkt.size.y >= 200
+	var gueltig := gemerkt.size.x >= 200 and gemerkt.size.y >= 200
 	if nutzbar.size.x < 200 or nutzbar.size.y < 200:
 		return gemerkt
 	if gueltig and nutzbar.has_point(gemerkt.get_center()):
 		return gemerkt
-	var gr: = gemerkt.size if gueltig else Vector2i(1280, 720)
+	var gr := gemerkt.size if gueltig else Vector2i(1280, 720)
 	gr = gr.min(nutzbar.size)
 	return Rect2i(nutzbar.position + (nutzbar.size - gr) / 2, gr)
 
@@ -1749,7 +1759,7 @@ static func fenster_ziel_rect(gemerkt: Rect2i, nutzbar: Rect2i) -> Rect2i:
 
 
 func _randlos_steht() -> bool:
-	var scr: = _ziel_bildschirm()
+	var scr := _ziel_bildschirm()
 	return (DisplayServer.window_get_mode() in [DisplayServer.WINDOW_MODE_WINDOWED, DisplayServer.WINDOW_MODE_FULLSCREEN, DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN]
 		and DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS)
 		and DisplayServer.window_get_size() == DisplayServer.screen_get_size(scr)
@@ -1760,13 +1770,13 @@ func _randlos_steht() -> bool:
 
 
 
-func _randlos_setzen() -> void :
+func _randlos_setzen() -> void:
 
 
 
-	var scr: = _ziel_bildschirm()
-	var soll_pos: = DisplayServer.screen_get_position(scr)
-	var soll_gr: = DisplayServer.screen_get_size(scr)
+	var scr := _ziel_bildschirm()
+	var soll_pos := DisplayServer.screen_get_position(scr)
+	var soll_gr := DisplayServer.screen_get_size(scr)
 	_fenster_merken()
 
 
@@ -1827,35 +1837,35 @@ func _randlos_setzen() -> void :
 
 
 
-const const FENSTERLAGE_PRUEFEN_S: = [1.0, 2.0, 4.0, 8.0]
-const const FENSTERLAGE_NACHKONTROLLE_S: = 1.0
+const FENSTERLAGE_PRUEFEN_S := [1.0, 2.0, 4.0, 8.0]
+const FENSTERLAGE_NACHKONTROLLE_S := 1.0
 
 
 
-const const FENSTERLAGE_SCHUTZ_S: = 5.0
+const FENSTERLAGE_SCHUTZ_S := 5.0
 
 
-const const FENSTERLAGE_NACHSETZEN_MAX: = 2
+const FENSTERLAGE_NACHSETZEN_MAX := 2
 
 
 
 
-var fensterlage_ersatz: = {}
-var fensterlage_zeitfaktor: = 1.0
+var fensterlage_ersatz := {}
+var fensterlage_zeitfaktor := 1.0
 
-var fensterlage_pruefungen: = 0
-var fensterlage_nachgesetzt: = 0
+var fensterlage_pruefungen := 0
+var fensterlage_nachgesetzt := 0
 var fensterlage_protokoll: Array[String] = []
 
-var _fensterlage_lauf: = 0
-var _fensterlage_seit_ms: = 0
+var _fensterlage_lauf := 0
+var _fensterlage_seit_ms := 0
 
 
-var _fensterlage_gemeldet: = ""
+var _fensterlage_gemeldet := ""
 
-var _fensterlage_bezug: = "Start"
+var _fensterlage_bezug := "Start"
 
-func _fensterlage_log(zeile: String) -> void :
+func _fensterlage_log(zeile: String) -> void:
 	print(zeile)
 	fensterlage_protokoll.append(zeile)
 	if fensterlage_protokoll.size() > 32:
@@ -1877,7 +1887,7 @@ func _fensterlage_lesen() -> Dictionary:
 	var ersatz: Callable = fensterlage_ersatz.get("lage", Callable())
 	if ersatz.is_valid():
 		return ersatz.call()
-	var modus: = DisplayServer.window_get_mode()
+	var modus := DisplayServer.window_get_mode()
 	return {"minimiert": modus == DisplayServer.WINDOW_MODE_MINIMIZED, "modus": modus, 
 		"randlos": DisplayServer.window_get_flag(DisplayServer.WINDOW_FLAG_BORDERLESS), 
 		"rect": Rect2i(DisplayServer.window_get_position(), DisplayServer.window_get_size()), 
@@ -1905,12 +1915,12 @@ static func _lage_text(lage: Dictionary) -> String:
 func _fensterlage_urteil(lage: Dictionary, schirme: Array[Rect2i]) -> String:
 	if bool(lage.minimiert):
 		return "minimiert"
-	var ziel: = _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
+	var ziel := _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
 	if ziel < 0 or ziel >= schirme.size():
 		return "unbekannt"
 	var rect: Rect2i = lage.rect
 
-	var form: = bool(lage.randlos) and int(lage.modus) != DisplayServer.WINDOW_MODE_MAXIMIZED
+	var form := bool(lage.randlos) and int(lage.modus) != DisplayServer.WINDOW_MODE_MAXIMIZED
 	if form and rect == schirme[ziel]:
 		return "steht"
 	for i in schirme.size():
@@ -1929,19 +1939,19 @@ func _fensterlage_urteil(lage: Dictionary, schirme: Array[Rect2i]) -> String:
 
 
 
-func _bildschirme_zeile(modus: String, wann: = "beim Start") -> String:
-	var schirme: = _bildschirme()
-	var lage: = _fensterlage_lesen()
-	var echt: = not fensterlage_ersatz.has("bildschirme")
-	var teile: = PackedStringArray()
+func _bildschirme_zeile(modus: String, wann := "beim Start") -> String:
+	var schirme := _bildschirme()
+	var lage := _fensterlage_lesen()
+	var echt := not fensterlage_ersatz.has("bildschirme")
+	var teile := PackedStringArray()
 	for i in schirme.size():
-		var t: = "%d: %s" % [i, _rect_text(schirme[i])]
+		var t := "%d: %s" % [i, _rect_text(schirme[i])]
 		if echt:
 			t += ", nutzbar %s, %d dpi, %d Hz" % [_rect_text(DisplayServer.screen_get_usable_rect(i)), 
 				DisplayServer.screen_get_dpi(i), roundi(DisplayServer.screen_get_refresh_rate(i))]
 		teile.append(t)
-	var ziel: = _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
-	var soll: = "keins (Fenster)"
+	var ziel := _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
+	var soll := "keins (Fenster)"
 	if ist_randlos(modus):
 		soll = "%s auf %d" % [_rect_text(schirme[ziel]), ziel] if ziel >= 0 and ziel < schirme.size()\
 		else "unbekannt (Ziel %d)" % ziel
@@ -1956,20 +1966,20 @@ func _bildschirme_zeile(modus: String, wann: = "beim Start") -> String:
 
 
 
-func _fensterlage_ueberwachen(szene: Node, bezug: = "Start") -> void :
+func _fensterlage_ueberwachen(szene: Node, bezug := "Start") -> void:
 	fensterlage_nachgesetzt = 0
 	_fensterlage_bezug = bezug
 	if not ist_randlos(fenstermodus_laufend):
 		return
 	if DisplayServer.get_name() == "headless" and fensterlage_ersatz.is_empty():
 		return
-	var lauf: = _fensterlage_lauf
+	var lauf := _fensterlage_lauf
 	if szene != null and not szene.is_node_ready():
 		szene.ready.connect(_fensterlage_beginnen.bind(lauf), CONNECT_ONE_SHOT)
 	else:
 		_fensterlage_beginnen(lauf)
 
-func _fensterlage_beginnen(lauf: int) -> void :
+func _fensterlage_beginnen(lauf: int) -> void:
 	if lauf != _fensterlage_lauf:
 		return
 	_fensterlage_seit_ms = Time.get_ticks_msec()
@@ -1988,15 +1998,15 @@ static func fensterlage_nachsetzen_bis_s() -> float:
 
 
 func _fensterlage_weiter(lauf: int, nach_nachsetzen: bool) -> bool:
-	var f: = fensterlage_zeitfaktor
-	var seit: = _fensterlage_sekunden()
-	var ziel: = -1.0
+	var f := fensterlage_zeitfaktor
+	var seit := _fensterlage_sekunden()
+	var ziel := -1.0
 	for s: float in FENSTERLAGE_PRUEFEN_S:
 		if s * f > seit + 0.25 * f:
 			ziel = s * f
 			break
 	if nach_nachsetzen:
-		var kontrolle: = seit + FENSTERLAGE_NACHKONTROLLE_S * f
+		var kontrolle := seit + FENSTERLAGE_NACHKONTROLLE_S * f
 		ziel = kontrolle if ziel < 0.0 else minf(ziel, kontrolle)
 	if ziel < 0.0:
 		return false
@@ -2007,31 +2017,31 @@ func _fensterlage_weiter(lauf: int, nach_nachsetzen: bool) -> bool:
 
 
 
-func _fensterlage_pruefen(lauf: int) -> void :
+func _fensterlage_pruefen(lauf: int) -> void:
 	if lauf != _fensterlage_lauf or not ist_randlos(fenstermodus_laufend):
 		return
 	fensterlage_pruefungen += 1
-	var seit: = _fensterlage_sekunden()
-	var schirme: = _bildschirme()
-	var lage: = _fensterlage_lesen()
-	var urteil: = _fensterlage_urteil(lage, schirme)
-	var ziel: = _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
-	var soll: = "%s auf %d" % [_rect_text(schirme[ziel]), ziel] if ziel >= 0 and ziel < schirme.size()\
+	var seit := _fensterlage_sekunden()
+	var schirme := _bildschirme()
+	var lage := _fensterlage_lesen()
+	var urteil := _fensterlage_urteil(lage, schirme)
+	var ziel := _ziel_bildschirm(schirme.size(), int(lage.bildschirm))
+	var soll := "%s auf %d" % [_rect_text(schirme[ziel]), ziel] if ziel >= 0 and ziel < schirme.size()\
 	else "unbekannt"
 	if urteil != "falsch":
 
 
-		var neu_anders: = urteil.begins_with("anderer") and urteil != _fensterlage_gemeldet
+		var neu_anders := urteil.begins_with("anderer") and urteil != _fensterlage_gemeldet
 		if not _fensterlage_weiter(lauf, false) or neu_anders:
 			_fensterlage_gemeldet = urteil
 			_fensterlage_log("[Fenster] Lage %.1f s nach dem %s: %s, %s, Soll %s, %d-mal nachgesetzt" % [
 				seit, _fensterlage_bezug, urteil, _lage_text(lage), soll, fensterlage_nachgesetzt])
 		return
-	var zu_spaet: = seit > fensterlage_nachsetzen_bis_s() * fensterlage_zeitfaktor
+	var zu_spaet := seit > fensterlage_nachsetzen_bis_s() * fensterlage_zeitfaktor
 	if fensterlage_nachgesetzt >= FENSTERLAGE_NACHSETZEN_MAX or zu_spaet:
 
-		var spaet: = zu_spaet and fensterlage_nachgesetzt < FENSTERLAGE_NACHSETZEN_MAX
-		var warum: = "zu spaet fuer die Startsperre" if spaet else "nach %d Versuchen" % fensterlage_nachgesetzt
+		var spaet := zu_spaet and fensterlage_nachgesetzt < FENSTERLAGE_NACHSETZEN_MAX
+		var warum := "zu spaet fuer die Startsperre" if spaet else "nach %d Versuchen" % fensterlage_nachgesetzt
 
 
 
@@ -2048,7 +2058,7 @@ func _fensterlage_pruefen(lauf: int) -> void :
 	Melder.fenster_krume("Lage nachgesetzt %d/%d, war %s" % [fensterlage_nachgesetzt, 
 		FENSTERLAGE_NACHSETZEN_MAX, _rect_text(lage.rect)])
 	_fensterlage_nachsetzen()
-	var nachher: = _fensterlage_lesen()
+	var nachher := _fensterlage_lesen()
 	_fensterlage_log("[Fenster] Lage %.1f s nach dem %s falsch, nachgesetzt (%d von %d): vorher %s | nachher %s | Soll %s" % [
 		seit, _fensterlage_bezug, fensterlage_nachgesetzt, FENSTERLAGE_NACHSETZEN_MAX, _lage_text(lage), _lage_text(nachher), soll])
 	_fensterlage_weiter(lauf, true)
@@ -2057,7 +2067,7 @@ func _fensterlage_pruefen(lauf: int) -> void :
 
 
 
-func _fensterlage_nachsetzen() -> void :
+func _fensterlage_nachsetzen() -> void:
 	var ersatz: Callable = fensterlage_ersatz.get("setzen", Callable())
 	if ersatz.is_valid():
 		ersatz.call()
@@ -2066,7 +2076,7 @@ func _fensterlage_nachsetzen() -> void :
 	_randlos_setzen()
 	Melder.fenster_wechsel_laeuft = false
 
-func set_and_save(key: String, value) -> void :
+func set_and_save(key: String, value) -> void:
 
 
 
@@ -2096,7 +2106,7 @@ func set_and_save(key: String, value) -> void :
 
 
 	if key == "mic_device" and String(data.get(key, "")) != String(value):
-		var game_l: = get_node_or_null("/root/Game")
+		var game_l := get_node_or_null("/root/Game")
 		if game_l != null:
 			game_l.lernregel_vergessen("wahl")
 	data[key] = value
@@ -2105,24 +2115,3 @@ func set_and_save(key: String, value) -> void :
 	else:
 		save_settings()
 	apply_all(key)
-c o n s t 
- 
- V I B E _ A U T O M A T I C : = a u t o 
- 
- c o n s t 
- 
- V I B E _ N O R M A L : = n o r m a l 
- 
- e c h o 
- 
- c o n s t 
- 
- V I B E _ H A L L O W E E N : = h a l l o w e e n 
- 
- e c h o 
- 
- c o n s t 
- 
- V I B E _ N E W Y E A R : = n e w y e a r 
- 
- 

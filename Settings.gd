@@ -48,7 +48,7 @@ func set_vibe(vibe: String) -> void:
 
 
 func apply_vibe() -> void:
-	var current_vibe := data.get("ui_vibe", VIBE_AUTOMATIC)
+	var current_vibe: String = String(data.get("ui_vibe", VIBE_AUTOMATIC))
 
 
 	switch_to_vibe(current_vibe)
@@ -264,7 +264,7 @@ func set_watch_skalier(skalier: float) -> void:
 
 func apply_watch_skalier() -> void:
 	# Apply scaling to the result window
-	var skalier := data.get("watch_skalier", 1.0)
+	var skalier: float = float(data.get("watch_skalier", 1.0))
 	var watch := get_node_or_null("/root/WatchScreen")
 	if watch and watch.has_method("set_skalier"):
 		watch.set_skalier(skalier)
@@ -292,7 +292,7 @@ func set_hintergrund_art(art: String) -> void:
 
 
 func apply_hintergrund() -> void:
-	var hintergrund_art_val := data.get("hintergrund_art", HINTERGAUT_AUTOMATIC)
+	var hintergrund_art_val: String = String(data.get("hintergrund_art", HINTERGAUT_AUTOMATIC))
 
 
 	switch_to_hintergrund(hintergrund_art_val)
@@ -345,7 +345,7 @@ func switch_to_hintergrund(art: String) -> void:
 			ui.update_background("neujahr")
 	elif art == HINTERGAUT_EIGEN:
 		# Custom background from hintergrund_custom
-		var custom_path := data.get("hintergrund_custom", "")
+		var custom_path: String = String(data.get("hintergrund_custom", ""))
 		if custom_path != "" and FileAccess.file_exists(custom_path):
 			var game := get_node_or_null("/root/Game")
 			var ui := get_node_or_null("/root/UI")

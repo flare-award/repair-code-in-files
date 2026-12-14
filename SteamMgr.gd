@@ -402,8 +402,8 @@ func _on_item_created(result: int, file_id: int, accept_tos: bool) -> void:
 
 
 	if accept_tos:
-		Steam.activateGameOverlayToWebPage(
-			"steam://url/CommunityFilePage/%d" % file_id, 0)
+		var url := "steam://url/CommunityFilePage/%d" % file_id
+		Steam.activateGameOverlayToWebPage(url, 0)
 	_ws_inhalt_senden()
 
 func _ws_inhalt_senden() -> void:
@@ -456,8 +456,8 @@ func _on_item_updated(result: int, need_tos: bool, file_id: int) -> void:
 	if file_id != 0:
 		_ws_id = file_id
 	if need_tos:
-		Steam.activateGameOverlayToWebPage(
-			"steam://url/CommunityFilePage/%d" % _ws_id, 0)
+		var url := "steam://url/CommunityFilePage/%d" % _ws_id
+		Steam.activateGameOverlayToWebPage(url, 0)
 		workshop_fertig.emit(true, "Hochgeladen! Bestätige noch die Workshop-Bedingungen im Steam-Fenster.", _ws_id)
 		return
 	workshop_fertig.emit(true, "Hochgeladen!", _ws_id)
@@ -2508,7 +2508,7 @@ func _on_lobby_joined(joined_id: int, _perms: int, _locked: bool, response: int)
 				Net.verbindung_melden(CODE_WEG_TEXT, false)
 				return
 
-		Net.verbindung_melden(tr(BEITRITT_CODE_TEXT) % response, false)
+		Net.verbindung_melden((tr(BEITRITT_CODE_TEXT) % response), false)
 		return
 	_fallback_ip = ""
 
@@ -3714,7 +3714,7 @@ const ERSTELLEN_ABSTAND_MS := 10000
 
 
 
-const OFFEN_NEU_MARKE := ""
+const OFFEN_NEU_MARKE := "\u0001"
 
 var wache_takt_s := WACHE_TAKT_S
 var wache_alter_ms := WACHE_ALTER_MS
